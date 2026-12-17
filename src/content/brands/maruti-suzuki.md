@@ -44,6 +44,10 @@ Some newer Nexa and Arena models have 00 or 11 in the 10th and 11th places. The 
 - **Accessory packs:** dealers often offer bundled accessory kits. Check every item on the invoice is fitted, and nothing you did not order.
 - **Connected features:** if your variant has connected-car features, ask the dealer to activate them on your phone number before you leave.
 
+## Model checklists
+
+[[list model of maruti-suzuki]]
+
 ## Everything else
 
 Body, paint, tyres, interior and features follow the standard [PDI checklist](page:checklist). Pay attention to the roof and the lower edge of the bumpers, where transport damage hides.

@@ -1,0 +1,122 @@
+{
+ "name": "Maruti Suzuki Dzire",
+ "short": "Dzire",
+ "brand": "maruti",
+ "body": "Compact sedan",
+ "engines": "1.2-litre three-cylinder petrol (82hp), with a factory-fitted CNG option",
+ "gearboxes": "5-speed manual on every variant; 5-speed AMT from VXi. CNG with manual or AMT (CNG AMT added in September 2026)",
+ "update": "Fourth generation, launched November 2024; CNG AMT added September 2026",
+ "filters": "Petrol or CNG, Manual or Automatic (AMT); tick Sunroof for the ZXi+",
+ "trims": [
+  [
+   "LXi",
+   "Petrol manual",
+   [
+    "Projector halogen headlights",
+    "LED tail lights",
+    "14-inch steel wheels (no covers)",
+    "Six airbags",
+    "Keyless entry",
+    "Manual AC",
+    "ESP and hill-hold assist",
+    "Reverse parking sensors"
+   ]
+  ],
+  [
+   "VXi",
+   "Petrol manual or AMT, CNG manual or AMT",
+   [
+    "7-inch touchscreen",
+    "Wireless Android Auto and Apple CarPlay",
+    "Steering-mounted controls",
+    "Wheel covers",
+    "Electric, folding mirrors with turn indicators",
+    "Day/night inside mirror",
+    "4 speakers"
+   ]
+  ],
+  [
+   "ZXi",
+   "Petrol manual or AMT, CNG manual or AMT",
+   [
+    "Auto LED headlights",
+    "LED daytime running lamps",
+    "15-inch alloy wheels",
+    "Push-button start",
+    "Wireless phone charger",
+    "Reverse parking camera",
+    "Automatic AC",
+    "Tyre pressure monitor (TPMS)"
+   ]
+  ],
+  [
+   "ZXi+",
+   "Petrol manual or AMT (no CNG)",
+   [
+    "9-inch touchscreen",
+    "Single-pane sunroof",
+    "360-degree camera",
+    "Cruise control",
+    "LED front fog lamps",
+    "Dual-tone alloy wheels",
+    "Leatherette-wrapped steering wheel",
+    "Arkamys-tuned sound"
+   ]
+  ]
+ ],
+ "checks": [
+  [
+   "Boot lid closes evenly and its rubber seal sits flat all round",
+   "A sedan's boot seal is where water gets in. Look for a mis-aligned lid or a twisted seal."
+  ],
+  [
+   "Reverse parking sensors on every variant, and the camera on ZXi and ZXi+, both work",
+   "Engage reverse with someone standing behind the car."
+  ],
+  [
+   "AMT moves off smoothly on a slight slope and creeps when you lift off the brake",
+   "A short pause between gears is normal for an AMT; a clunk or a warning light is not.",
+   "at"
+  ],
+  [
+   "CNG: cylinder certificate is in the papers and the car switches between petrol and CNG smoothly",
+   "No smell of gas around the boot or engine bay.",
+   "cng"
+  ],
+  [
+   "ZXi+: sunroof opens, closes and tilts without noise, and the 360-degree camera views line up with the car",
+   "Switch through every camera view; a stitched view that is offset can mean a camera was knocked in transit.",
+   "sunroof"
+  ],
+  [
+   "ZXi and ZXi+: TPMS shows a reading or status for all four tyres",
+   "Set the pressures to the door label before you leave."
+  ],
+  [
+   "Variant badges and features match your booking",
+   "LXi and VXi look similar from outside; the alloys and LED headlights start at ZXi."
+  ]
+ ],
+ "faq": [
+  [
+   "Which Dzire variants have CNG?",
+   "CNG is offered on the VXi and ZXi, with a manual or, since September 2026, an AMT. The ZXi+ is petrol only."
+  ],
+  [
+   "Does the Dzire have a sunroof?",
+   "Yes, on the top ZXi+, which also gets the 360-degree camera. Check both at delivery."
+  ]
+ ],
+ "sources": [
+  [
+   "Autocar India: Dzire variants explained",
+   "https://www.autocarindia.com/auto-features/new-maruti-dzire-variant-wise-features-trims-and-prices-explained-433515"
+  ],
+  [
+   "Autocar India: Dzire price and variants",
+   "https://www.autocarindia.com/cars/maruti-suzuki/dzire/lxi"
+  ]
+ ],
+ "id": "dzire",
+ "checked": "2026-12-17"
+}

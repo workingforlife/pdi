@@ -1,0 +1,141 @@
+{
+ "name": "Hyundai Creta",
+ "short": "Creta",
+ "brand": "hyundai",
+ "body": "Midsize SUV",
+ "engines": "1.5-litre petrol (115hp), 1.5-litre turbo-petrol (160hp) and 1.5-litre diesel (116hp)",
+ "gearboxes": "6-speed manual, CVT (petrol), 6-speed automatic (diesel) and 7-speed dual-clutch (turbo)",
+ "update": "Facelift from January 2024; line-up trimmed to seven trims in May 2026. An all-new Creta is being tested and is expected around 2027",
+ "filters": "Petrol or Diesel, Manual or Automatic; tick Sunroof from EX(O) and ADAS for King",
+ "note": "Hyundai stamps the full 19-character chassis number on the car, and the build month is the 19th character. Use the number on the car, not the 17 characters on the papers.",
+ "trims": [
+  [
+   "E",
+   "Petrol MT, diesel MT",
+   [
+    "Base trim"
+   ]
+  ],
+  [
+   "EX",
+   "Petrol MT, diesel MT",
+   [
+    "8-inch touchscreen",
+    "Wireless Android Auto and Apple CarPlay",
+    "6 speakers",
+    "Electric mirrors",
+    "Shark-fin antenna"
+   ]
+  ],
+  [
+   "EX(O)",
+   "Petrol MT or CVT, diesel MT or AT",
+   [
+    "Panoramic sunroof"
+   ]
+  ],
+  [
+   "S(O)",
+   "Petrol MT or CVT, diesel MT or AT",
+   [
+    "LED headlamps with connected DRLs",
+    "Automatic headlamps",
+    "Rear camera",
+    "17-inch alloys",
+    "Dual-zone automatic climate control",
+    "Cruise control",
+    "Keyless entry"
+   ]
+  ],
+  [
+   "SX",
+   "Petrol MT",
+   [
+    "10.25-inch touchscreen",
+    "Wireless charger",
+    "Auto-dimming inside mirror",
+    "Leather-wrapped steering",
+    "One-touch driver window"
+   ]
+  ],
+  [
+   "SX Premium",
+   "Petrol MT or CVT, diesel MT",
+   [
+    "Built-in dashcam",
+    "Ventilated front seats",
+    "8-way powered driver seat",
+    "8-speaker Bose sound",
+    "Leatherette upholstery"
+   ]
+  ],
+  [
+   "King",
+   "Petrol MT or CVT, diesel MT or AT, turbo DCT",
+   [
+    "Level 2 ADAS",
+    "360-degree camera",
+    "Blind-spot monitor",
+    "18-inch alloys",
+    "Driver seat memory",
+    "Rain-sensing wipers"
+   ]
+  ]
+ ],
+ "checks": [
+  [
+   "Read the build month from the 19th character of the chassis number on the car",
+   "Many Creta buyers only see the 17-character VIN on the papers, which has the year but not the month."
+  ],
+  [
+   "Panoramic sunroof (EX(O) and above) opens, closes and its blind works",
+   "",
+   "sunroof"
+  ],
+  [
+   "SX Premium and King: dashcam records and shows on the screen or app",
+   ""
+  ],
+  [
+   "King: no ADAS warnings; the windscreen camera area and front radar look undamaged",
+   "",
+   "adas"
+  ],
+  [
+   "Turbo DCT: smooth creep in the yard, no judder",
+   "",
+   "at"
+  ],
+  [
+   "Diesel: no engine or emissions warning after start",
+   "",
+   "diesel"
+  ],
+  [
+   "Ventilated seats and the Bose speakers (SX Premium and King) all work",
+   ""
+  ]
+ ],
+ "faq": [
+  [
+   "Is a new-generation Creta coming?",
+   "An all-new Creta has been spotted testing in India and is expected around 2027. If you are buying now, check the manufacturing month and factor the model change into resale."
+  ],
+  [
+   "Which Creta has the turbo-petrol?",
+   "In the current line-up, the 1.5 turbo with the dual-clutch automatic is on the King trim."
+  ]
+ ],
+ "sources": [
+  [
+   "Autocar India: which 2026 Creta variant to buy",
+   "https://www.autocarindia.com/auto-features/hyundai-creta-facelift-price-variants-features-explained-430371"
+  ],
+  [
+   "Autocar India: Creta updates and next generation",
+   "https://www.autocarindia.com/cars/hyundai/new-creta"
+  ]
+ ],
+ "id": "creta",
+ "checked": "2026-12-17"
+}

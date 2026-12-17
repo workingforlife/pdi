@@ -232,4 +232,12 @@
       btn.disabled = false; btn.textContent = label;
     });
   }
+  // ---------- model variant check ----------
+  $$('.vcheck').forEach(vc => {
+    const sel = $('select', vc), items = $$('.vc-trims>li', vc);
+    sel.addEventListener('change', () => {
+      const n = sel.value === '' ? -1 : +sel.value;
+      items.forEach((li, i) => { li.classList.toggle('off', n >= 0 && i > n); li.classList.toggle('inherited', n >= 0 && i < n); });
+    });
+  });
 })();

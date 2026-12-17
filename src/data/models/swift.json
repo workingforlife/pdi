@@ -1,0 +1,118 @@
+{
+ "name": "Maruti Suzuki Swift",
+ "short": "Swift",
+ "brand": "maruti",
+ "body": "Hatchback",
+ "engines": "1.2-litre three-cylinder Z-series petrol, with a factory-fitted S-CNG option",
+ "gearboxes": "5-speed manual or 5-speed AMT; CNG with manual or AMT (CNG AMT added September 2026)",
+ "update": "Fourth generation, launched May 2024; CNG AMT added September 2026",
+ "filters": "Petrol or CNG, Manual or Automatic (AMT)",
+ "trims": [
+  [
+   "LXi",
+   "Petrol manual",
+   [
+    "ESC and hill-start assist",
+    "Halogen projector headlamps",
+    "Manual AC"
+   ]
+  ],
+  [
+   "VXi",
+   "Petrol manual or AMT, CNG manual or AMT",
+   [
+    "7-inch touchscreen",
+    "Wireless Android Auto and Apple CarPlay",
+    "Steering-mounted controls",
+    "4 speakers",
+    "Day/night inside mirror",
+    "Electric outside mirrors"
+   ]
+  ],
+  [
+   "VXi (O)",
+   "Petrol manual or AMT, CNG manual or AMT",
+   [
+    "Connected-car (telematics)",
+    "Keyless entry with push-button start",
+    "Electric folding mirrors"
+   ]
+  ],
+  [
+   "ZXi",
+   "Petrol manual or AMT, CNG manual or AMT",
+   [
+    "Automatic AC with rear AC vents",
+    "LED projector headlamps and LED DRLs",
+    "Auto headlamps",
+    "Wireless phone charger",
+    "60:40 split rear seat",
+    "Driver seat height adjust",
+    "Rear USB-A and USB-C ports",
+    "15-inch alloy wheels"
+   ]
+  ],
+  [
+   "ZXi+",
+   "Petrol manual or AMT (no CNG)",
+   [
+    "9-inch touchscreen",
+    "Cruise control",
+    "Rear parking camera",
+    "LED fog lamps",
+    "Colour multi-info display",
+    "Arkamys sound tuning"
+   ]
+  ]
+ ],
+ "checks": [
+  [
+   "Tailgate opens and closes cleanly, and the rear wiper and washer work",
+   ""
+  ],
+  [
+   "VXi (O) and above: connected-car app is activated on your phone number",
+   "Ask the dealer to do it before you leave."
+  ],
+  [
+   "AMT moves off smoothly on a slope and creeps when you lift off the brake",
+   "",
+   "at"
+  ],
+  [
+   "CNG: cylinder certificate is in the papers and the switch to CNG is smooth",
+   "Note the reduced boot space; it is normal for the CNG version.",
+   "cng"
+  ],
+  [
+   "ZXi+: rear camera, cruise control and the 9-inch screen all work",
+   ""
+  ],
+  [
+   "Variant matches your booking",
+   "ZXi and ZXi+ both have alloys; the 9-inch screen and fog lamps are the giveaway on ZXi+."
+  ]
+ ],
+ "faq": [
+  [
+   "Which Swift variants have CNG?",
+   "VXi, VXi (O) and ZXi, with a manual or an AMT. The ZXi+ is petrol only."
+  ],
+  [
+   "Is a pause between gears normal on the Swift AMT?",
+   "A short pause during shifts is how an AMT works. A jerk at every shift, a clunk or a warning light is not normal."
+  ]
+ ],
+ "sources": [
+  [
+   "V3Cars: 2026 Swift petrol and CNG variants explained",
+   "https://www.v3cars.com/variant-explained/maruti-suzuki-swift-petrol-cng-variants-explained-which-one-to-buy"
+  ],
+  [
+   "Autocar India: Swift variants",
+   "https://www.autocarindia.com/cars/maruti-suzuki/swift/variants"
+  ]
+ ],
+ "id": "swift",
+ "checked": "2026-12-17"
+}

@@ -41,6 +41,10 @@ If you only have the 17-character VIN from the papers, you can read the year but
 - **Sunroof:** many variants have one. Open, close and tilt it, and check the seal and that there is no noise.
 - **ADAS variants:** look for any driver-assistance warnings. Check the windscreen camera area and the front radar area for damage.
 
+## Model checklists
+
+[[list model of hyundai]]
+
 ## Everything else
 
 Body, paint, tyres, interior and features follow the standard [PDI checklist](page:checklist).

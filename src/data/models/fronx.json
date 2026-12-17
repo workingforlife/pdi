@@ -1,0 +1,122 @@
+{
+ "name": "Maruti Suzuki Fronx",
+ "short": "Fronx",
+ "brand": "maruti",
+ "body": "Compact crossover",
+ "engines": "1.2-litre petrol, the same engine with factory CNG, and a 1.0-litre Boosterjet turbo-petrol with a mild-hybrid (Smart Hybrid) system",
+ "gearboxes": "1.2 petrol with 5-speed manual or AGS (AMT); turbo with 5-speed manual or 6-speed torque-converter automatic on Zeta and Alpha; CNG manual",
+ "update": "Launched 2023, sold through Nexa showrooms",
+ "filters": "Petrol or CNG, Manual or Automatic",
+ "trims": [
+  [
+   "Sigma",
+   "1.2 petrol manual, CNG manual",
+   [
+    "Automatic climate control",
+    "Power windows front and rear",
+    "Remote keyless entry",
+    "Rear defogger"
+   ]
+  ],
+  [
+   "Delta",
+   "1.2 petrol manual or AGS, CNG manual",
+   [
+    "7-inch touchscreen",
+    "Wireless Android Auto and Apple CarPlay",
+    "4 speakers",
+    "Steering controls",
+    "Electric folding mirrors"
+   ]
+  ],
+  [
+   "Delta+",
+   "1.2 petrol manual or AGS, 1.0 turbo manual",
+   [
+    "LED headlamps and LED DRLs",
+    "Automatic headlamps",
+    "Alloy wheels"
+   ]
+  ],
+  [
+   "Zeta",
+   "1.0 turbo manual or automatic",
+   [
+    "Rear camera",
+    "Rear AC vents",
+    "Push-button start",
+    "Wireless phone charging",
+    "Rear wiper and washer",
+    "Telescopic steering",
+    "Driver seat height adjust"
+   ]
+  ],
+  [
+   "Alpha",
+   "1.0 turbo manual or automatic",
+   [
+    "9-inch touchscreen",
+    "Head-up display",
+    "360-degree camera",
+    "Cruise control",
+    "Auto-dimming inside mirror",
+    "Dual-tone colour option"
+   ]
+  ]
+ ],
+ "checks": [
+  [
+   "Turbo versions: no hybrid or battery warning after start",
+   "The Smart Hybrid system uses a small extra battery; it assists the engine and is not a strong hybrid."
+  ],
+  [
+   "Alpha: head-up display switches on, is readable and adjusts for height",
+   ""
+  ],
+  [
+   "Alpha: switch through every 360-degree camera view",
+   "A view that is out of line can mean a camera was knocked in transit."
+  ],
+  [
+   "AGS (1.2 automatic): smooth pull-away on a slope and creep when you lift off the brake",
+   "",
+   "at"
+  ],
+  [
+   "Turbo automatic: torque-converter engagement in P, R, N and D is smooth, with no jerk",
+   "",
+   "at"
+  ],
+  [
+   "CNG: cylinder certificate in the papers and a smooth switch between fuels",
+   "",
+   "cng"
+  ],
+  [
+   "Connected tail light bar lights up fully across the tailgate",
+   ""
+  ]
+ ],
+ "faq": [
+  [
+   "Is the Fronx turbo a hybrid?",
+   "It has a mild-hybrid (Smart Hybrid) system that assists the engine. It cannot drive on electric power alone."
+  ],
+  [
+   "Which Fronx variants have CNG?",
+   "Sigma and Delta, with the 1.2-litre engine and a manual gearbox."
+  ]
+ ],
+ "sources": [
+  [
+   "Spinny: Fronx variants guide",
+   "https://www.spinny.com/blog/maruti-suzuki-fronx-variants-guide-choose-the-best-variant/"
+  ],
+  [
+   "Autocar India: Fronx variants",
+   "https://www.autocarindia.com/cars/maruti-suzuki/fronx/variants"
+  ]
+ ],
+ "id": "fronx",
+ "checked": "2026-12-17"
+}

@@ -1,0 +1,148 @@
+{
+ "name": "Mahindra Scorpio-N",
+ "short": "Scorpio-N",
+ "brand": "mahindra",
+ "body": "Body-on-frame SUV (6 or 7 seats)",
+ "engines": "2.0-litre turbo-petrol and 2.2-litre diesel",
+ "gearboxes": "6-speed manual or 6-speed automatic. Four-wheel drive (4XPLOR) only on diesel Z4 manual, Z8T and Z8L 7-seater",
+ "update": "Updated 5 August 2026 with new trims, a panoramic Skyroof, a 540-degree camera and Level 2 ADAS on the Z8L",
+ "filters": "Petrol or Diesel, Manual or Automatic; tick Sunroof from Z6 and ADAS for Z8L",
+ "trims": [
+  [
+   "Z2",
+   "Petrol or diesel, 2WD manual",
+   [
+    "Dual-barrel headlamps",
+    "LED tail lamps",
+    "17-inch steel wheels",
+    "Touchscreen",
+    "4 speakers",
+    "ESP"
+   ]
+  ],
+  [
+   "Z4",
+   "Petrol or diesel, manual or AT; diesel 4WD manual",
+   [
+    "8-inch touchscreen",
+    "Wired Android Auto and Apple CarPlay",
+    "Second-row AC",
+    "Electric mirrors",
+    "Driver seat height adjust",
+    "Cruise control",
+    "Rear wiper, washer and demister"
+   ]
+  ],
+  [
+   "Z6",
+   "Diesel, manual or AT",
+   [
+    "Sunroof with anti-pinch",
+    "Electric power steering",
+    "Rear camera",
+    "6 speakers",
+    "Drive modes (Zip, Zap, Zoom)"
+   ]
+  ],
+  [
+   "Z8S",
+   "Petrol or diesel, manual or AT",
+   [
+    "Diamond-cut 17-inch alloys",
+    "LED projector headlamps and DRLs",
+    "12.3-inch touchscreen",
+    "10.25-inch digital cluster",
+    "AdrenoX Connect with Alexa",
+    "Wireless Android Auto and Apple CarPlay",
+    "SOS e-call"
+   ]
+  ],
+  [
+   "Z8",
+   "Diesel, manual or AT",
+   [
+    "Dual-zone automatic climate",
+    "Keyless entry and push-button start",
+    "Power-fold mirrors",
+    "Auto headlamps and wipers",
+    "Tyre pressure monitor",
+    "Cooled wireless charger"
+   ]
+  ],
+  [
+   "Z8T",
+   "Petrol or diesel, manual or AT; diesel 4WD",
+   [
+    "18-inch alloys",
+    "12-speaker Sony audio",
+    "6-way powered driver seat",
+    "Ventilated front seats",
+    "Electronic parking brake with auto hold",
+    "Front parking sensors"
+   ]
+  ],
+  [
+   "Z8L",
+   "Petrol or diesel, manual or AT; 7-seater diesel 4WD; 6-seater option",
+   [
+    "Panoramic Skyroof",
+    "540-degree camera with blind view",
+    "Level 2 ADAS"
+   ]
+  ]
+ ],
+ "checks": [
+  [
+   "4WD versions: the dealer shows you how to engage 4WD and low range, and the indicator on the dash changes",
+   "Do not test it on dry tarmac at speed.",
+   "diesel"
+  ],
+  [
+   "Underbody: no scrapes on the skid plate, no leaks, nothing hanging, especially on 4WD versions",
+   ""
+  ],
+  [
+   "Third row: both seats fold and unfold, belts in every row latch, and the second-row AC works",
+   ""
+  ],
+  [
+   "Z8T and Z8L: electronic parking brake and auto hold work",
+   ""
+  ],
+  [
+   "Z8L: switch through the 540-degree camera views; no ADAS warning; panoramic Skyroof opens and seals",
+   "",
+   "adas"
+  ],
+  [
+   "Airbag count matches your variant",
+   "Z2, Z4 and Z6 come with two airbags; check what is listed for your variant and booking."
+  ],
+  [
+   "6-seater Z8L: captain seats slide and recline, and the walk-through to the third row is clear",
+   ""
+  ]
+ ],
+ "faq": [
+  [
+   "Which Scorpio-N variants have four-wheel drive?",
+   "4WD is diesel-only: the Z4 manual, the Z8T and the Z8L 7-seater, with manual or automatic on the Z8T and Z8L."
+  ],
+  [
+   "Does the Scorpio-N have ADAS?",
+   "Level 2 ADAS is on the top Z8L, which also gets the panoramic Skyroof and the 540-degree camera."
+  ]
+ ],
+ "sources": [
+  [
+   "Mahindra: Scorpio-N update press release (5 August 2026)",
+   "https://www.mahindra.com/news-room/press-release/en/mahindra-elevates-the-scorpio-n-experience-with-advanced-features-enhancement"
+  ],
+  [
+   "Autocar India: which 2026 Scorpio N variant to buy",
+   "https://www.autocarindia.com/auto-features/which-2026-mahindra-scorpio-n-variant-should-you-buy-440881"
+  ]
+ ],
+ "id": "scorpio-n",
+ "checked": "2026-12-17"
+}

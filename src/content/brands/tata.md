@@ -41,6 +41,10 @@ If you see a letter that is not in this table, confirm the date on the label on 
 - **DCA automatic:** the dual-clutch gearbox should move off smoothly, without shudder, in slow traffic and on a slope.
 - **Touchscreen and app:** test the screen, Android Auto or Apple CarPlay and the connected-car app with your own phone, and ask the dealer to check for a software update.
 
+## Model checklists
+
+[[list model of tata]]
+
 ## Everything else
 
 Body, paint, tyres, interior and features follow the standard [PDI checklist](page:checklist).

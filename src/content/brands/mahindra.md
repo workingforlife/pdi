@@ -40,6 +40,10 @@ The 10th character is the year. The 12th character is the month, using letters A
 - **Large touchscreens and ADAS:** test the screens and the connected-car app with your own phone, and look for driver-assistance warnings on ADAS variants.
 - **Electric SUVs:** follow the [EV PDI checklist](page:ev-pdi-checklist).
 
+## Model checklists
+
+[[list model of mahindra]]
+
 ## Everything else
 
 Body, paint, tyres, interior and features follow the standard [PDI checklist](page:checklist).

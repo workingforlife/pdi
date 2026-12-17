@@ -1,0 +1,147 @@
+{
+ "name": "Tata Nexon",
+ "short": "Nexon",
+ "brand": "tata",
+ "body": "Compact SUV",
+ "engines": "1.2-litre turbo-petrol, the same engine with twin-cylinder CNG, and 1.5-litre diesel",
+ "gearboxes": "5- or 6-speed manual, 6-speed AMT, and 7-speed dual-clutch (DCT) on the petrol in higher trims; diesel with manual or AMT",
+ "update": "Facelift from 2023 with regular updates; Pure+ PS with panoramic sunroof added May 2026. The Nexon EV has its own checks",
+ "filters": "Petrol, Diesel or CNG, Manual or Automatic; tick Sunroof for S and PS trims and ADAS for Fearless+ PS automatics",
+ "note": "Tata uses suffixes: <strong>S</strong> means a single-pane sunroof and <strong>PS</strong> a panoramic sunroof. Check the badge and the roof match what you booked.",
+ "trims": [
+  [
+   "Smart",
+   "1.2 turbo 5MT, CNG 6MT",
+   [
+    "Base trim"
+   ]
+  ],
+  [
+   "Smart+",
+   "1.2 turbo 5MT or 6AMT, CNG 6MT, diesel 6MT",
+   [
+    "Wheel covers",
+    "Follow-me-home headlights",
+    "Electric mirrors",
+    "7-inch touchscreen",
+    "Wired Android Auto and Apple CarPlay"
+   ]
+  ],
+  [
+   "Smart+ S",
+   "1.2 turbo 5MT, CNG 6MT, diesel 6MT",
+   [
+    "Single-pane sunroof with voice control",
+    "Automatic headlights",
+    "Rain-sensing wipers",
+    "Roof rails"
+   ]
+  ],
+  [
+   "Pure+",
+   "1.2 turbo 6MT or 6AMT, CNG 6MT, diesel 6MT or 6AMT",
+   [
+    "Rear parking camera",
+    "Shark-fin antenna",
+    "10.25-inch touchscreen",
+    "Wireless Android Auto and Apple CarPlay",
+    "Body-coloured door handles"
+   ]
+  ],
+  [
+   "Pure+ S / Pure+ PS",
+   "1.2 turbo 6MT or 6AMT, CNG 6MT, diesel 6MT (PS also diesel AMT)",
+   [
+    "S: single-pane sunroof, auto headlights, rain-sensing wipers",
+    "PS: panoramic sunroof, rear wiper and washer, cruise control, tweeters"
+   ]
+  ],
+  [
+   "Creative",
+   "Adds the 1.2 turbo 7DCT",
+   [
+    "16-inch alloy wheels",
+    "360-degree camera with blind-spot view",
+    "Automatic climate control with touch panel",
+    "Push-button start",
+    "Cooled glove box"
+   ]
+  ],
+  [
+   "Creative+ S / Creative+ PS",
+   "Petrol MT, AMT or DCT, CNG, diesel MT or AMT",
+   [
+    "S: sunroof, auto headlights, rain-sensing wipers",
+    "PS: dual-pod LED headlights, cornering fog lamps, connected LED tail lights, wireless charger, keyless start"
+   ]
+  ],
+  [
+   "Fearless+ PS",
+   "Petrol 6MT or 7DCT, CNG 6MT, diesel 6MT or 6AMT",
+   [
+    "10.25-inch digital driver display",
+    "Ventilated front seats",
+    "Leatherette seats",
+    "JBL sound",
+    "Air purifier",
+    "Level 1 ADAS (automatic versions only)"
+   ]
+  ]
+ ],
+ "checks": [
+  [
+   "Sunroof type matches the badge: S (single pane) or PS (panoramic)",
+   "",
+   "sunroof"
+  ],
+  [
+   "CNG: both cylinders under the boot floor are firmly mounted, both certificates are in the papers, and the switch to CNG is smooth",
+   "Nexon CNG uses twin cylinders, so boot space is lower than the petrol.",
+   "cng"
+  ],
+  [
+   "DCT (petrol automatic): smooth pull-away in slow traffic, no shudder, no warning",
+   "Creep forward slowly in the yard; a dual-clutch should not judder.",
+   "at"
+  ],
+  [
+   "Creative and above: switch through every 360-degree camera view and the blind-spot view on the screen",
+   ""
+  ],
+  [
+   "Fearless+ PS: ventilated seats, JBL speakers and the air purifier all work",
+   ""
+  ],
+  [
+   "Fearless+ PS automatic: no ADAS warning, and the front camera area of the windscreen is undamaged",
+   "",
+   "adas"
+  ],
+  [
+   "Touch climate panel responds to every button",
+   "Touch panels can be damaged by polishing and film fitment; test each zone."
+  ]
+ ],
+ "faq": [
+  [
+   "What do S and PS mean on a Tata Nexon?",
+   "S means the variant has a single-pane sunroof, and PS a panoramic sunroof. Check the badge, the roof and your booking all match."
+  ],
+  [
+   "Which Nexon variants have a dual-clutch automatic?",
+   "The 7-speed DCT is offered with the turbo-petrol from the Creative trim upwards."
+  ]
+ ],
+ "sources": [
+  [
+   "Autocar India: 2026 Tata Nexon variants explained",
+   "https://www.autocarindia.com/auto-features/2025-tata-nexon-price-variants-features-explained-429326"
+  ],
+  [
+   "Autocar India: Tata Nexon updates",
+   "https://www.autocarindia.com/cars/tata/nexon/1.2-petrol-fearlessplus-mt"
+  ]
+ ],
+ "id": "nexon",
+ "checked": "2026-12-17"
+}

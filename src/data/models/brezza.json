@@ -1,0 +1,119 @@
+{
+ "name": "Maruti Suzuki Brezza",
+ "short": "Brezza",
+ "brand": "maruti",
+ "body": "Compact SUV",
+ "engines": "1.0-litre Boosterjet turbo-petrol (new in 2026), 1.5-litre petrol, and 1.5-litre petrol with factory CNG",
+ "gearboxes": "6-speed manual on all; 6-speed torque-converter automatic on the 1.5 petrol from VXi",
+ "update": "Facelift launched July 2026 with the turbo-petrol and a new 6-speed manual",
+ "filters": "Petrol or CNG, Manual or Automatic; tick Sunroof for ZXi and ZXi+",
+ "trims": [
+  [
+   "LXi",
+   "1.0 turbo manual, 1.5 petrol manual, 1.5 CNG manual",
+   [
+    "Six airbags",
+    "ESP and hill-hold assist",
+    "Rear parking sensors",
+    "ISOFIX child-seat mounts",
+    "Tyre repair kit",
+    "Keyless entry",
+    "Halogen projector headlamps"
+   ]
+  ],
+  [
+   "VXi",
+   "1.0 turbo manual, 1.5 petrol manual or automatic, 1.5 CNG manual",
+   [
+    "7-inch touchscreen",
+    "Wireless Android Auto and Apple CarPlay",
+    "Arkamys sound",
+    "Steering-mounted controls",
+    "Automatic climate control",
+    "Reverse camera (turbo versions)"
+   ]
+  ],
+  [
+   "ZXi",
+   "1.0 turbo manual, 1.5 petrol manual or automatic, 1.5 CNG manual",
+   [
+    "Electric sunroof",
+    "Push-button start",
+    "LED projector headlamps",
+    "Auto headlamps (turbo versions)",
+    "60:40 split rear seat",
+    "Roof rails",
+    "Wireless charger"
+   ]
+  ],
+  [
+   "ZXi+",
+   "1.0 turbo manual, 1.5 petrol automatic (no CNG)",
+   [
+    "10.1-inch touchscreen",
+    "Arkamys Surround Sense audio",
+    "Suzuki Connect connected-car",
+    "Front sliding armrest with storage",
+    "LED fog lamps and LED DRLs",
+    "Cooled glove box",
+    "Leatherette upholstery"
+   ]
+  ]
+ ],
+ "checks": [
+  [
+   "Tyre repair kit and compressor are in the car, and you know where they are",
+   "The 2026 Brezza comes with a repair kit; the CNG version has an underbody tank and no spare wheel."
+  ],
+  [
+   "CNG: look under the car at the tank and its mounts for scrapes or dents",
+   "Look only. The tank sits under the floor, so ramp or speed-breaker damage in transit is worth checking.",
+   "cng"
+  ],
+  [
+   "All six gears of the new 6-speed manual engage cleanly, including reverse",
+   "",
+   "manual"
+  ],
+  [
+   "Automatic: smooth engagement of P, R, N and D, and no jerk when pulling away",
+   "",
+   "at"
+  ],
+  [
+   "ZXi and ZXi+: sunroof opens, closes and its seal is intact",
+   "",
+   "sunroof"
+  ],
+  [
+   "Turbo versions: no engine warning after start, and the turbo-only features you paid for (such as the reverse camera on VXi turbo) are present",
+   "Some features differ between turbo and non-turbo cars of the same trim."
+  ],
+  [
+   "ZXi+: Suzuki Connect is activated on your phone number",
+   ""
+  ]
+ ],
+ "faq": [
+  [
+   "Does the 2026 Brezza have a spare wheel?",
+   "The 2026 Brezza lists a tyre repair kit, and the CNG version uses an underbody tank with no spare wheel. Confirm what your variant has at delivery."
+  ],
+  [
+   "Is the Brezza CNG available with an automatic?",
+   "No. CNG is offered on the LXi, VXi and ZXi with the 6-speed manual only."
+  ]
+ ],
+ "sources": [
+  [
+   "Autocar India: which 2026 Brezza variant to buy",
+   "https://www.autocarindia.com/auto-features/which-variant-of-the-2026-maruti-suzuki-brezza-should-you-buy-440839"
+  ],
+  [
+   "Spinny: 2026 Brezza facelift launched",
+   "https://www.spinny.com/blog/2026-maruti-brezza-launch/"
+  ]
+ ],
+ "id": "brezza",
+ "checked": "2026-12-17"
+}

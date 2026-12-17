@@ -1,0 +1,139 @@
+{
+ "name": "Tata Punch",
+ "short": "Punch",
+ "brand": "tata",
+ "body": "Micro SUV",
+ "engines": "1.2-litre petrol, 1.2-litre with twin-cylinder CNG, and a new 1.2-litre turbo-petrol (2026)",
+ "gearboxes": "Petrol and CNG with 5-speed manual or AMT; turbo-petrol with 6-speed manual only",
+ "update": "Facelift launched 13 January 2026 with six airbags as standard and the turbo-petrol. The Punch EV has its own checks",
+ "filters": "Petrol or CNG, Manual or Automatic; tick Sunroof for S trims",
+ "trims": [
+  [
+   "Smart",
+   "Petrol and CNG",
+   [
+    "LED headlamps",
+    "15-inch steel wheels",
+    "Keyless entry",
+    "Six airbags",
+    "ESC and hill-hold",
+    "Tyre pressure monitor",
+    "Semi-digital cluster"
+   ]
+  ],
+  [
+   "Pure",
+   "Petrol and CNG",
+   [
+    "Rear power windows",
+    "Rear AC vents",
+    "Front armrest",
+    "USB-C charger",
+    "4 speakers",
+    "Steering controls",
+    "Rear defogger"
+   ]
+  ],
+  [
+   "Pure+ (and Pure+ S)",
+   "Petrol and CNG",
+   [
+    "8-inch touchscreen, wireless Android Auto and Apple CarPlay",
+    "Cruise control",
+    "Reverse camera",
+    "Driver seat height adjust",
+    "S adds sunroof, roof rails, auto headlamps, rain-sensing wipers"
+   ]
+  ],
+  [
+   "Adventure (and Adventure S)",
+   "Petrol, CNG and turbo",
+   [
+    "Automatic AC",
+    "Push-button start",
+    "Auto-fold mirrors",
+    "Air purifier",
+    "360-degree camera",
+    "Blind view monitor",
+    "Rain-sensing wipers"
+   ]
+  ],
+  [
+   "Accomplished",
+   "Petrol, CNG and turbo",
+   [
+    "16-inch alloys",
+    "LED DRLs and tail lamps",
+    "10.25-inch touchscreen",
+    "Ambient lighting",
+    "Cooled glove box",
+    "Hill-descent control"
+   ]
+  ],
+  [
+   "Accomplished+ S",
+   "Petrol, CNG and turbo",
+   [
+    "Electric sunroof",
+    "Diamond-cut alloys",
+    "Cornering fog lamps",
+    "Wireless charger",
+    "Connected-car tech",
+    "7-inch digital driver display",
+    "Paddle shifters (AMT only)"
+   ]
+  ]
+ ],
+ "checks": [
+  [
+   "CNG: both cylinders under the boot floor are firmly mounted and the boot floor fits",
+   "Boot space drops to about 210 litres on the CNG; that is normal.",
+   "cng"
+  ],
+  [
+   "TPMS shows all four tyres on every variant",
+   ""
+  ],
+  [
+   "Adventure and above: 360-degree camera and blind view monitor show a clear picture when you indicate",
+   ""
+  ],
+  [
+   "AMT: smooth pull-away on a slope; on Accomplished+ S, the paddle shifters change gear",
+   "",
+   "at"
+  ],
+  [
+   "Turbo-petrol: all six gears engage cleanly, no engine warning",
+   "The turbo is manual only.",
+   "manual"
+  ],
+  [
+   "Sunroof on S trims opens, closes and seals",
+   "",
+   "sunroof"
+  ]
+ ],
+ "faq": [
+  [
+   "Does the 2026 Punch have six airbags in the base variant?",
+   "Yes. Since the January 2026 facelift, six airbags, ESC and a tyre pressure monitor are standard on every Punch."
+  ],
+  [
+   "Is the Punch turbo available with an automatic?",
+   "No. The turbo-petrol comes with a 6-speed manual only."
+  ]
+ ],
+ "sources": [
+  [
+   "CarDekho: 2026 Punch facelift variant-wise features",
+   "https://www.cardekho.com/india-car-news/2026-tata-punch-facelift-variantwise-features-explained-heres-what-each-variant-offers-35539.htm"
+  ],
+  [
+   "Autocar India: 2026 Punch vs old model",
+   "https://www.autocarindia.com/auto-features/2026-tata-punch-facelift-vs-old-model-differences-and-similarities-explained-440055"
+  ]
+ ],
+ "id": "punch",
+ "checked": "2026-12-17"
+}

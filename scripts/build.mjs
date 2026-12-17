@@ -53,7 +53,7 @@ function frontMatter(raw, file) {
 
 // ---------- load content ----------
 const pages = [];
-for (const [dir, type] of [['guides', 'guide'], ['brands', 'brand'], ['pages', 'page'], ['tools', 'tool']]) {
+for (const [dir, type] of [['guides', 'guide'], ['brands', 'brand'], ['models', 'model'], ['pages', 'page'], ['tools', 'tool']]) {
   for (const f of readDir(path.join(SRC, 'content', dir))) {
     const [fm, body] = frontMatter(fs.readFileSync(f, 'utf8'), f);
     if (fm.hold === 'true') continue;
@@ -188,12 +188,37 @@ function shortcode(name, arg, page) {
       if (mode === 'newest') sel.sort((a, b) => pub(b).localeCompare(pub(a)) || (b.updated || '').localeCompare(a.updated || '') || byOrder(a, b));
       else if (mode === 'start') sel = sel.filter(p => p.start === 'true').sort(byOrder);
       if (mode === 'newest' && n === 'rest') sel = sel.filter(p => p.start !== 'true');
+      if (mode === 'of') sel = sel.filter(p => p.parent === n).sort(byOrder);
       else sel.sort(byOrder);
-      if (n && n !== 'rest') sel = sel.slice(0, +n);
+      if (n && n !== 'rest' && mode !== 'of') sel = sel.slice(0, +n);
+      if (!sel.length) return '';
       if (mode === 'compact') return `<div class="chips-row">${sel.map(p => `<a class="chip-link" href="${p.path}">${esc(p.crumb || p.card || p.title)}</a>`).join('')}</div>`;
       const isNew = p => (Date.parse(TODAY) - Date.parse(pub(p))) / 864e5 <= 45;
       const meta = p => mode === 'newest' && isNew(p) ? `<em class="card-date"><b>New</b> · ${fmtDate(pub(p))}</em>` : '';
       return `<div class="cards">${sel.map(p => `<a class="card" href="${p.path}">${meta(p)}<strong>${esc(p.card || p.title)}</strong><span>${esc(p.description)}</span></a>`).join('')}</div>`;
+    }
+    case 'model': {
+      const f = path.join(SRC, 'data/models', arg + '.json');
+      if (!fs.existsSync(f)) { errors.push(`${page.file}: unknown model ${arg}`); return ''; }
+      const m = JSON.parse(fs.readFileSync(f, 'utf8'));
+      const TAG = { cng: 'CNG', at: 'Automatic', manual: 'Manual', sunroof: 'Sunroof', adas: 'ADAS', diesel: 'Diesel' };
+      const vinPin = { maruti: '3', tata: '2', hyundai: '4', kia: '2', mahindra: '3,2' }[m.brand] || '';
+      return `<dl class="facts"><div><dt>Body</dt><dd>${esc(m.body)}</dd></div><div><dt>Engines</dt><dd>${esc(m.engines)}</dd></div><div><dt>Gearboxes</dt><dd>${esc(m.gearboxes)}</dd></div><div><dt>Latest update</dt><dd>${esc(m.update)}</dd></div></dl>
+${m.note ? `<aside class="callout"><p>${m.note}</p></aside>` : ''}
+<h2 id="variant-check">Did you get the right variant?</h2>
+<p>Each trim adds to the one before it. Pick your trim to get a list of everything it should have, then tick each item off on the car.</p>
+<div class="vcheck" data-model="${m.id}">
+<label class="vc-pick">Your trim <select aria-label="Your ${esc(m.short)} trim"><option value="">Choose…</option>${m.trims.map(([t], i) => `<option value="${i}">${esc(t)}</option>`).join('')}</select></label>
+<ol class="vc-trims">${m.trims.map(([t, pt, adds], i) => `<li data-i="${i}"><h3>${esc(t)}</h3><p class="tip">${esc(pt)}</p>${adds.length === 1 && adds[0] === 'Base trim' ? '<p class="small">Entry trim. Every trim above it includes its equipment.</p>' : `<ul>${adds.map(a => `<li><label><input type="checkbox" class="vc-box"> <span>${esc(a)}</span></label></li>`).join('')}</ul>`}</li>`).join('')}</ol>
+<p class="small vc-note">Features are from published variant guides (checked ${fmtDate(m.checked)}). Carmakers revise equipment often: your brochure and the car's window sticker are the final word.</p>
+</div>
+<h2 id="model-checks">${esc(m.short)}-specific checks</h2>
+<p>Do these on top of the full checklist. In the <a href="${url('checklist')}">PDI checklist</a>, choose: ${esc(m.filters)}.</p>
+<ol class="cl static">${m.checks.map(([t, tip, only]) => `<li class="item"><div class="it-text"><span class="t">${esc(t)}${only ? ` <span class="badge alt">${TAG[only] || only}</span>` : ''}</span>${tip ? `<span class="tip">${esc(tip)}</span>` : ''}</div></li>`).join('')}</ol>
+<h2 id="vin">Where to find the VIN on a ${esc(m.short)}</h2>
+${shortcode('brand-vin', m.brand, page)}
+${diagram('vin-car', vinPin, page)}
+${shortcode('cta', 'checklist', page)}`;
     }
     case 'diagram': { const [n, hi] = arg.split(/\s+/); return diagram(n, hi || '', page); }
     case 'partner': {
@@ -235,7 +260,7 @@ function layout(p, body, extra) {
   ld.push({ '@context': 'https://schema.org', '@type': 'Organization', '@id': site.url + '/#org', name: site.name, url: site.url + '/', logo: site.url + '/assets/img/logo-512.png', email: site.email });
   if (p.path === '/') ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url + '/', inLanguage: 'en-IN', publisher: { '@id': site.url + '/#org' } });
   if (crumbs.length) ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, u], k) => ({ '@type': 'ListItem', position: k + 1, name: n, item: site.url + u })) });
-  if (['guide', 'brand'].includes(p.type)) ld.push({ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated || p.date, author: { '@type': 'Organization', name: 'PDIGURU Editorial', url: site.url + '/about/' }, publisher: { '@id': site.url + '/#org' }, mainEntityOfPage: canonical, image: ogImg, inLanguage: 'en-IN' });
+  if (['guide', 'brand', 'model'].includes(p.type)) ld.push({ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated || p.date, author: { '@type': 'Organization', name: 'PDIGURU Editorial', url: site.url + '/about/' }, publisher: { '@id': site.url + '/#org' }, mainEntityOfPage: canonical, image: ogImg, inLanguage: 'en-IN' });
   if (p.type === 'tool') ld.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: p.card || p.title, url: canonical, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, description: p.description });
   if (extra.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: extra.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.join(' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '') } })) });
 
@@ -245,7 +270,7 @@ function layout(p, body, extra) {
     : `<a href="${url(k)}"${cur(k) ? ' aria-current="page"' : ''}>${l}</a>`).join('');
   const analytics = site.cloudflareToken ? `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "${site.cloudflareToken}"}'></script><!-- End Cloudflare Web Analytics -->` : '<!-- analytics: add cloudflareToken in src/site.json -->';
   const adsHead = site.adsEnabled && site.adsenseClient ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsenseClient}" crossorigin="anonymous"></script>` : '';
-  const dateLine = ['guide', 'brand'].includes(p.type) ? `<p class="meta">By <a href="/about/">PDIGURU Editorial</a> · Updated <time datetime="${p.updated || p.date}">${fmtDate(p.updated || p.date)}</time>${p.read ? ` · ${p.read} min read` : ''}</p>` : '';
+  const dateLine = ['guide', 'brand', 'model'].includes(p.type) ? `<p class="meta">By <a href="/about/">PDIGURU Editorial</a> · Updated <time datetime="${p.updated || p.date}">${fmtDate(p.updated || p.date)}</time>${p.read ? ` · ${p.read} min read` : ''}</p>` : '';
   const related = (p.related || []).map(k => byKey[k]).filter(Boolean);
   const sources = (p.sources || []).map(s => s.split(' | '));
   const toc = p.type === 'guide' && extra.toc.length > 3 ? `<details class="toc"><summary>On this page</summary><ol>${extra.toc.map(([id, t]) => `<li><a href="#${id}">${inline(t)}</a></li>`).join('')}</ol></details>` : '';
@@ -261,7 +286,7 @@ function layout(p, body, extra) {
 ${p.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
 <meta name="theme-color" content="${site.themeColor}">
 ${site.googleVerification ? `<meta name="google-site-verification" content="${site.googleVerification}">` : ''}
-<meta property="og:type" content="${['guide', 'brand'].includes(p.type) ? 'article' : 'website'}">
+<meta property="og:type" content="${['guide', 'brand', 'model'].includes(p.type) ? 'article' : 'website'}">
 <meta property="og:site_name" content="${site.name}">
 <meta property="og:locale" content="${site.locale}">
 <meta property="og:title" content="${esc(p.title)}">
@@ -276,7 +301,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${si
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=${IV}">
 <link rel="manifest" href="/manifest.webmanifest?v=${IV}">
 <link rel="stylesheet" href="/assets/css/site.css?v=${V}">
-${hero && ['guide', 'brand'].includes(p.type) ? `<link rel="preload" as="image" href="${hero}">` : ''}
+${hero && ['guide', 'brand', 'model'].includes(p.type) ? `<link rel="preload" as="image" href="${hero}">` : ''}
 <script>try{if(sessionStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 ${adsHead}
@@ -293,7 +318,7 @@ ${adsHead}
 ${crumbs.length ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.map(([n, u], k) => k === crumbs.length - 1 ? `<li aria-current="page">${esc(n)}</li>` : `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ol></nav>` : ''}
 <article class="${p.type}">
 ${p.hideH1 ? '' : `<header class="ph"><h1>${esc(p.h1 || p.title)}</h1>${p.lede ? `<p class="lede">${inline(p.lede)}</p>` : ''}${dateLine}</header>`}
-${hero && ['guide', 'brand'].includes(p.type) ? `<figure class="hero-img"><img src="${hero}" width="1200" height="630" alt="${esc(p.h1 || p.title)}" fetchpriority="high" decoding="async"></figure>` : ''}
+${hero && ['guide', 'brand', 'model'].includes(p.type) ? `<figure class="hero-img"><img src="${hero}" width="1200" height="630" alt="${esc(p.h1 || p.title)}" fetchpriority="high" decoding="async"></figure>` : ''}
 ${toc}
 ${body}
 ${sources.length ? `<section class="sources"><h2 id="sources">Sources</h2><ul>${sources.map(([t, u]) => `<li><a href="${u}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join('')}</ul><p class="small">Checked ${fmtDate(p.updated || p.date)}. Rules and portals change; if something here looks out of date, <a href="/contact/">tell us</a>.</p></section>` : ''}
