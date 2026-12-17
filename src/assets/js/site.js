@@ -16,6 +16,13 @@
     if (d) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = 'dark';
     try { sessionStorage.setItem('theme', d ? 'light' : 'dark'); } catch (e) {}
   });
+  // menu dropdowns
+  $$('.dd').forEach(dd => {
+    const b = $('.dd-btn', dd);
+    b.addEventListener('click', e => { e.stopPropagation(); const o = !dd.classList.contains('open'); $$('.dd.open').forEach(x => { x.classList.remove('open'); $('.dd-btn', x).setAttribute('aria-expanded', 'false'); }); dd.classList.toggle('open', o); b.setAttribute('aria-expanded', o); });
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.dd')) $$('.dd.open').forEach(x => { x.classList.remove('open'); $('.dd-btn', x).setAttribute('aria-expanded', 'false'); }); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.dd.open').forEach(x => { x.classList.remove('open'); const b = $('.dd-btn', x); b.setAttribute('aria-expanded', 'false'); b.focus(); }); });
   const top = $('.totop');
   if (top) { addEventListener('scroll', () => { top.hidden = scrollY < 900; }, { passive: true }); top.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' })); }
   if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
@@ -159,7 +166,7 @@
     if (!D.date) { const t = new Date(); $('[data-f=date]', rep).value = D.date = new Date(t - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
     const kinds = $$('input[name=kind]', rep);
     kinds.forEach(k => { k.checked = k.value === D.kind; k.addEventListener('change', () => { D.kind = k.value; store.set(DK, D); draw(); }); });
-    const links = { car: '/pdi-checklist-for-cars-in-india/', ev: '/ev-pdi-checklist/', bike: '/two-wheeler-pdi-checklist/' };
+    const links = Object.fromEntries(Object.entries(R).map(([k, v]) => [k, v.path]));
     function collect() {
       const v = R[D.kind], st = store.get(v.store) || {};
       const sel = (st.sel || (st.fuel ? [st.fuel, st.gear].concat(st.extra || []) : null) || v.filters.filter(f => !f.multi).map(f => f.options[0][0])).concat(v.force.split(' ').filter(Boolean));

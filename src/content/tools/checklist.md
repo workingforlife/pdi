@@ -8,6 +8,7 @@ card: Interactive PDI checklist
 crumb: PDI Checklist
 description: Free interactive PDI checklist for new cars in India. Tick each check on your phone at the showroom, mark problems, share them with the dealer or print as PDF.
 lede: Over 90 checks in the order you will actually do them at the yard. Pick your car type, mark each item **OK** or **Issue**, and share the problems with your dealer before you sign.
+order: 1
 date: 2025-01-12
 updated: 2026-12-17
 related:

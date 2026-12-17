@@ -12,8 +12,29 @@
   "adsEnabled": false,
   "nav": [
     [
-      "PDI Checklist",
-      "checklist"
+      "PDI Checklists",
+      [
+        [
+          "Car PDI Checklist",
+          "checklist",
+          "Petrol, diesel and CNG"
+        ],
+        [
+          "EV Car PDI Checklist",
+          "ev-pdi-checklist",
+          "Electric cars"
+        ],
+        [
+          "Bike PDI Checklist",
+          "bike-checklist",
+          "Motorcycles and scooters"
+        ],
+        [
+          "EV Bike PDI Checklist",
+          "ebike-checklist",
+          "Electric scooters and bikes"
+        ]
+      ]
     ],
     [
       "PDI Report",

@@ -47,10 +47,12 @@ PDI, or **pre-delivery inspection**, is a full check of a new car before it is h
 [[list tool]]
 
 
-## Guides
+## Latest guides
 
-[[list guide]]
+[[list guide newest 4]]
+
+<p class="more"><a class="btn ghost" href="{{url:guides}}">All guides</a></p>
 
 ## Checklists by brand
 
-[[list brand]]
+[[list brand compact]]

@@ -16,11 +16,13 @@ const checklistBike = JSON.parse(fs.readFileSync(path.join(SRC, 'data/checklist-
 const VARIANTS = {
   car: { data: checklist, store: 'pdiguru-checklist', force: '', filters: null, title: 'Car PDI checklist' },
   ev: { data: checklist, store: 'pdiguru-checklist-ev', force: 'ev at', filters: ['extra'], title: 'EV PDI checklist' },
-  bike: { data: checklistBike, store: 'pdiguru-checklist-bike', force: '', filters: null, title: 'Two-wheeler PDI checklist' }
+  bike: { data: checklistBike, store: 'pdiguru-checklist-bike', force: '', filters: null, title: 'Bike / scooter PDI checklist' },
+  ebike: { data: checklistBike, store: 'pdiguru-checklist-ebike', force: 'electric', filters: ['type', 'extra'], title: 'EV bike / scooter PDI checklist' }
 };
 const variantOf = page => VARIANTS[page.only || page.variant || 'car'];
 // Sections/items for a variant (EV drops petrol-only content)
 function variantSections(v) {
+  if (v === VARIANTS.ebike) return checklistBike.sections.filter(s => !s.only || s.only.includes('electric')).map(s => ({ ...s, items: s.items.filter(it => !it.only || !it.only.includes('petrol')) }));
   if (v !== VARIANTS.ev) return v.data.sections;
   return checklist.sections.filter(s => !s.only || s.only.includes('ev')).map(s => ({ ...s, items: s.items.filter(it => !it.only || it.only.includes('ev') || it.only.some(x => ['sunroof', 'adas', 'at'].includes(x))) }));
 }
@@ -174,11 +176,23 @@ function shortcode(name, arg, page) {
       let h = fs.readFileSync(f, 'utf8');
       const v = variantOf(page);
       h = h.replace('{{kind}}', page.only || page.variant || 'car').replace('data-store="pdiguru-checklist"', `data-store="${v.store}" data-force="${v.force}"`);
-      return h.replace(/\{\{checklist\}\}/g, renderChecklist(v)).replace(/\{\{filters\}\}/g, renderFilters(v)).replace(/\{\{reportjson\}\}/g, JSON.stringify(Object.fromEntries(Object.entries(VARIANTS).map(([k, x]) => [k, { store: x.store, force: x.force, title: x.title, filters: x.data.filters, sections: variantSections(x).map(sc => ({ id: sc.id, title: sc.title, only: sc.only, items: sc.items.map(it => ({ id: it.id, t: it.t, only: it.only })) })) }]))).replace(/</g, '\\u003c')).replace(/\{\{vinjson\}\}/g, JSON.stringify(vin).replace(/</g, '\\u003c')).replace(/\{\{url:([\w-]+)\}\}/g, (_, k) => url(k));
+      return h.replace(/\{\{checklist\}\}/g, renderChecklist(v)).replace(/\{\{filters\}\}/g, renderFilters(v)).replace(/\{\{reportjson\}\}/g, JSON.stringify(Object.fromEntries(Object.entries(VARIANTS).map(([k, x]) => [k, { store: x.store, force: x.force, title: x.title, path: ({ car: url('checklist'), ev: url('ev-pdi-checklist'), bike: url('bike-checklist'), ebike: url('ebike-checklist') })[k], filters: x.data.filters, sections: variantSections(x).map(sc => ({ id: sc.id, title: sc.title, only: sc.only, items: sc.items.map(it => ({ id: it.id, t: it.t, only: it.only })) })) }]))).replace(/</g, '\\u003c')).replace(/\{\{vinjson\}\}/g, JSON.stringify(vin).replace(/</g, '\\u003c')).replace(/\{\{url:([\w-]+)\}\}/g, (_, k) => url(k));
     }
     case 'list': {
-      const sel = pages.filter(p => p.type === arg && !p.unlisted).sort((a, b) => (+a.order || 99) - (+b.order || 99));
-      return `<div class="cards">${sel.map(p => `<a class="card" href="${p.path}"><strong>${esc(p.card || p.title)}</strong><span>${esc(p.description)}</span></a>`).join('')}</div>`;
+      // [[list type]] by order · [[list type newest N]] newest first · [[list type start]] start-here picks · [[list type compact]] chips
+      const [type, mode, n] = arg.split(/\s+/);
+      let sel = pages.filter(p => p.type === type && !p.unlisted);
+      const byOrder = (a, b) => (+a.order || 99) - (+b.order || 99);
+      const pub = p => p.date || '';
+      if (mode === 'newest') sel.sort((a, b) => pub(b).localeCompare(pub(a)) || (b.updated || '').localeCompare(a.updated || '') || byOrder(a, b));
+      else if (mode === 'start') sel = sel.filter(p => p.start === 'true').sort(byOrder);
+      if (mode === 'newest' && n === 'rest') sel = sel.filter(p => p.start !== 'true');
+      else sel.sort(byOrder);
+      if (n && n !== 'rest') sel = sel.slice(0, +n);
+      if (mode === 'compact') return `<div class="chips-row">${sel.map(p => `<a class="chip-link" href="${p.path}">${esc(p.crumb || p.card || p.title)}</a>`).join('')}</div>`;
+      const isNew = p => (Date.parse(TODAY) - Date.parse(pub(p))) / 864e5 <= 45;
+      const meta = p => mode === 'newest' && isNew(p) ? `<em class="card-date"><b>New</b> · ${fmtDate(pub(p))}</em>` : '';
+      return `<div class="cards">${sel.map(p => `<a class="card" href="${p.path}">${meta(p)}<strong>${esc(p.card || p.title)}</strong><span>${esc(p.description)}</span></a>`).join('')}</div>`;
     }
     case 'diagram': { const [n, hi] = arg.split(/\s+/); return diagram(n, hi || '', page); }
     case 'ad': return adSlot(arg || 'inline');
@@ -217,7 +231,10 @@ function layout(p, body, extra) {
   if (p.type === 'tool') ld.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: p.card || p.title, url: canonical, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, description: p.description });
   if (extra.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: extra.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.join(' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '') } })) });
 
-  const nav = site.nav.map(([l, k]) => `<a href="${url(k)}"${url(k) === p.path || (p.parent === k) ? ' aria-current="page"' : ''}>${l}</a>`).join('');
+  const cur = k => url(k) === p.path || p.parent === k;
+  const nav = site.nav.map(([l, k]) => Array.isArray(k)
+    ? `<div class="dd"><button type="button" class="dd-btn${k.some(([, kk]) => cur(kk)) ? ' is-cur' : ''}" aria-expanded="false">${l}<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-menu">${k.map(([ll, kk, sub]) => `<a href="${url(kk)}"${cur(kk) ? ' aria-current="page"' : ''}><strong>${ll}</strong>${sub ? `<span>${sub}</span>` : ''}</a>`).join('')}</div></div>`
+    : `<a href="${url(k)}"${cur(k) ? ' aria-current="page"' : ''}>${l}</a>`).join('');
   const analytics = site.cloudflareToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${site.cloudflareToken}"}'></script>` : '<!-- analytics: add cloudflareToken in src/site.json -->';
   const adsHead = site.adsEnabled && site.adsenseClient ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsenseClient}" crossorigin="anonymous"></script>` : '';
   const dateLine = ['guide', 'brand'].includes(p.type) ? `<p class="meta">By <a href="/about/">PDIGURU Editorial</a> · Updated <time datetime="${p.updated || p.date}">${fmtDate(p.updated || p.date)}</time>${p.read ? ` · ${p.read} min read` : ''}</p>` : '';
@@ -278,7 +295,7 @@ ${adSlot('footer')}
 </main>
 <footer class="foot"><div class="wrap">
 <div><a class="logo" href="/" aria-label="${site.name} home">${logo}</a><p>${esc(site.tagline)}. Free, independent and not linked to any carmaker or dealer.</p></div>
-<nav aria-label="Tools and guides"><strong>Tools</strong><a href="${url('checklist')}">PDI Checklist</a><a href="${url('date-check')}">Manufacturing Date Check</a><a href="${url('ev-pdi-checklist')}">EV PDI Checklist</a><a href="${url('bike-checklist')}">Bike PDI Checklist</a><a href="${url('pdi-report')}">PDI Report</a></nav>
+<nav aria-label="Tools"><strong>Tools</strong><a href="${url('checklist')}">Car PDI Checklist</a><a href="${url('ev-pdi-checklist')}">EV Car PDI Checklist</a><a href="${url('bike-checklist')}">Bike PDI Checklist</a><a href="${url('ebike-checklist')}">EV Bike PDI Checklist</a><a href="${url('pdi-report')}">PDI Report</a><a href="${url('date-check')}">Manufacturing Date Check</a></nav>
 <nav aria-label="Guides"><strong>Guides</strong><a href="${url('what-is-pdi')}">What is PDI?</a><a href="${url('how-pdi-is-done')}">How PDI is done</a><a href="${url('used-car-checklist')}">Used car checklist</a><a href="${url('guides')}">All guides</a></nav>
 <nav aria-label="Site"><strong>PDIGURU</strong>${site.footer.map(([l, k]) => `<a href="${url(k)}">${l}</a>`).join('')}</nav>
 </div><p class="wrap copy">© ${TODAY.slice(0, 4)} PDIGURU. Information only, not legal or mechanical advice.</p></footer>
@@ -325,7 +342,7 @@ const indexable = pages.filter(p => !p.noindex);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p => `  <url><loc>${site.url}${p.path}</loc><lastmod>${p.updated || p.date}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /scripts/\n\nSitemap: ${site.url}/sitemap.xml\n`);
 write('manifest.webmanifest', JSON.stringify({ name: 'PDIGURU', short_name: 'PDIGURU', start_url: '/pdi-checklist-for-cars-in-india/', display: 'standalone', background_color: '#ffffff', theme_color: site.themeColor, icons: [{ src: `/assets/img/icon-192.png?v=${IV}`, sizes: '192x192', type: 'image/png' }, { src: `/assets/img/logo-512.png?v=${IV}`, sizes: '512x512', type: 'image/png' }] }, null, 1));
-const offline = [url('checklist'), url('date-check'), url('ev-pdi-checklist'), url('bike-checklist'), url('pdi-report'), `/assets/css/site.css?v=${V}`, `/assets/js/site.js?v=${V}`, `/favicon.svg?v=${IV}`];
+const offline = [url('checklist'), url('date-check'), url('ev-pdi-checklist'), url('bike-checklist'), url('ebike-checklist'), url('pdi-report'), `/assets/css/site.css?v=${V}`, `/assets/js/site.js?v=${V}`, `/favicon.svg?v=${IV}`];
 write('sw.js', `const C='pdiguru-${V}';const PRE=${JSON.stringify(offline)};
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

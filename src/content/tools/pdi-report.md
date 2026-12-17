@@ -9,8 +9,8 @@ card: PDI report and PDF checklist
 crumb: PDI Report
 description: Make a free PDI inspection report as a PDF from your checklist, with vehicle details, problems found and sign-off lines. Or download a blank PDI checklist PDF.
 lede: Fill in the car's details, and every item you marked on the checklist is added automatically. Download it as a PDF to share with the dealer, or print a blank checklist to take with you.
-date: 2026-12-17
 order: 5
+date: 2026-12-17
 related:
 - checklist
 - dealer-complaints
@@ -26,6 +26,7 @@ Prefer paper? Print one of these and take a pen. Each has the vehicle details, e
 <a class="dl" href="/downloads/pdi-checklist-for-new-cars.pdf" download><b>PDF</b><span><strong>New car PDI checklist</strong>All fuel types, A4, 5 pages</span></a>
 <a class="dl" href="/downloads/ev-pdi-checklist.pdf" download><b>PDF</b><span><strong>EV PDI checklist</strong>Electric cars, A4</span></a>
 <a class="dl" href="/downloads/two-wheeler-pdi-checklist.pdf" download><b>PDF</b><span><strong>Bike and scooter PDI checklist</strong>Petrol and electric, A4</span></a>
+<a class="dl" href="/downloads/ev-bike-pdi-checklist.pdf" download><b>PDF</b><span><strong>EV bike and scooter PDI checklist</strong>Electric two-wheelers, A4</span></a>
 </div>
 
 ## What goes in a PDI report

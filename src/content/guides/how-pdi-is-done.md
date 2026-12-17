@@ -10,6 +10,7 @@ lede: You do not need tools or mechanical training. You need daylight, an hour, 
 date: 2025-01-14
 updated: 2026-12-17
 read: 9
+start: true
 order: 2
 related:
 - checklist

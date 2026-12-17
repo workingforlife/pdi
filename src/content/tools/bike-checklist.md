@@ -10,8 +10,8 @@ card: Bike and scooter PDI checklist
 crumb: Two-Wheeler Checklist
 description: Free interactive PDI checklist for new bikes and scooters in India. Check the chassis number, tyres, brakes, lights and battery before you sign for delivery.
 lede: About 40 checks for a new motorcycle or scooter, petrol or electric. Mark each one **OK** or **Issue** on your phone and share the problems with the dealer before you sign.
+order: 3
 date: 2026-12-17
-order: 4
 related:
 - checklist
 - pdi-report

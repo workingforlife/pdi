@@ -235,7 +235,7 @@
   },
   {
    "id": "ev",
-   "title": "Electric scooter or bike",
+   "title": "Battery, charging and motor",
    "only": [
     "electric"
    ],
@@ -272,6 +272,33 @@
     {
      "id": "v6",
      "t": "Removable battery (if any) locks in and comes out correctly",
+     "tip": ""
+    },
+    {
+     "id": "v7",
+     "t": "Battery pack serial number is recorded on the invoice or warranty card",
+     "tip": "The battery warranty is usually tied to that number. Check it matches the pack in the vehicle if the dealer can show it.",
+     "key": true
+    },
+    {
+     "id": "v8",
+     "t": "Charging port cover closes properly and the port pins are clean and straight",
+     "tip": ""
+    },
+    {
+     "id": "v9",
+     "t": "No burning smell, unusual whine or heat from the motor or battery after a short ride",
+     "tip": "Stop and tell the dealer straight away if you notice any.",
+     "key": true
+    },
+    {
+     "id": "v10",
+     "t": "Software is up to date, or the dealer has noted a pending update",
+     "tip": "Many electric scooters get updates for range, charging and features."
+    },
+    {
+     "id": "v11",
+     "t": "Fast-charging (if supported) and the charging locations in the app have been explained",
      "tip": ""
     }
    ]

@@ -92,4 +92,9 @@ CAR_F = ['Make and model', 'Variant and colour', 'VIN / chassis number', 'Engine
 make('pdi-checklist-for-new-cars.pdf', 'PDI Checklist: New Car', 'Free printable pre-delivery inspection checklist · pdiguru.in', car['sections'], 'pdiguru.in/pdi-checklist-for-cars-in-india/', CAR_F)
 make('ev-pdi-checklist.pdf', 'PDI Checklist: Electric Car', 'Free printable EV pre-delivery inspection checklist · pdiguru.in', ev_sections(), 'pdiguru.in/ev-pdi-checklist/', [f.replace('Engine number', 'Motor number') for f in CAR_F])
 make('two-wheeler-pdi-checklist.pdf', 'PDI Checklist: Bike / Scooter', 'Free printable two-wheeler pre-delivery inspection checklist · pdiguru.in', bike['sections'], 'pdiguru.in/two-wheeler-pdi-checklist/', ['Make and model', 'Variant and colour', 'Chassis number', 'Engine / motor number', 'Manufacturing month', 'Odometer (km)', 'Dealer and city', 'Inspection date'])
+eb = [{**sec, 'only': None, 'items': [i for i in sec['items'] if not i.get('only') or 'petrol' not in i['only']]} for sec in bike['sections'] if not sec.get('only') or 'electric' in sec['only']]
+for sec in eb:
+    for i in sec['items']:
+        if i.get('only') == ['electric']: i['only'] = None
+make('ev-bike-pdi-checklist.pdf', 'PDI Checklist: Electric Bike / Scooter', 'Free printable EV two-wheeler pre-delivery inspection checklist · pdiguru.in', eb, 'pdiguru.in/ev-bike-pdi-checklist/', ['Make and model', 'Variant and colour', 'Chassis number', 'Motor number', 'Battery serial number', 'Manufacturing month', 'Odometer (km)', 'Dealer and city', 'Inspection date'])
 print('pdfs done', os.listdir(OUT))

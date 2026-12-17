@@ -9,6 +9,7 @@ card: EV PDI checklist
 crumb: EV PDI Checklist
 description: Interactive PDI checklist for electric cars in India: battery charge, warning lights, charging test, charger and cables, high-voltage parts and warranty.
 lede: Everything from the standard PDI, minus the engine bay, plus the battery and charging checks that matter most on an electric car.
+order: 2
 date: 2026-12-17
 related:
 - checklist

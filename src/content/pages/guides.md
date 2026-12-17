@@ -11,9 +11,13 @@ lede: Start with what PDI is, then follow the step-by-step guide with the checkl
 date: 2025-01-24
 updated: 2026-12-17
 ---
-## Guides
+## Start here
 
-[[list guide]]
+[[list guide start]]
+
+## More guides, newest first
+
+[[list guide newest rest]]
 
 ## Tools
 
@@ -21,4 +25,4 @@ updated: 2026-12-17
 
 ## By brand
 
-[[list brand]]
+[[list brand compact]]

@@ -10,6 +10,7 @@ lede: PDI stands for **pre-delivery inspection**. It is the full check of a new 
 date: 2025-01-07
 updated: 2026-12-17
 read: 7
+start: true
 order: 1
 related:
 - how-pdi-is-done

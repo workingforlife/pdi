@@ -9,6 +9,7 @@ card: Manufacturing date check
 crumb: Date Check
 description: Find the month and year your car was built from its VIN or chassis number. Covers Maruti, Tata, Hyundai, Kia, Mahindra, Honda, Toyota, Skoda and tyre dates.
 lede: Type the VIN or chassis number. We highlight the characters that hold the year and month for your brand and tell you how old the car is.
+order: 6
 date: 2026-12-17
 related:
 - checklist
