@@ -11,16 +11,43 @@
   "adsenseClient": "",
   "adsEnabled": false,
   "nav": [
-    ["PDI Checklist", "checklist"],
-    ["Date Check", "date-check"],
-    ["EV Checklist", "ev-pdi-checklist"],
-    ["By Brand", "brands"],
-    ["Guides", "guides"]
+    [
+      "PDI Checklist",
+      "checklist"
+    ],
+    [
+      "PDI Report",
+      "pdi-report"
+    ],
+    [
+      "Date Check",
+      "date-check"
+    ],
+    [
+      "By Brand",
+      "brands"
+    ],
+    [
+      "Guides",
+      "guides"
+    ]
   ],
   "footer": [
-    ["About", "about"],
-    ["Contact", "contact"],
-    ["Privacy Policy", "privacy-policy"],
-    ["Disclaimer", "disclaimer"]
+    [
+      "About",
+      "about"
+    ],
+    [
+      "Contact",
+      "contact"
+    ],
+    [
+      "Privacy Policy",
+      "privacy-policy"
+    ],
+    [
+      "Disclaimer",
+      "disclaimer"
+    ]
   ]
 }

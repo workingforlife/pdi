@@ -200,6 +200,7 @@ const adSlot = name => site.adsEnabled && site.adsenseClient ? `<div class="ad" 
 const css = fs.readFileSync(path.join(SRC, 'assets/css/site.css'), 'utf8');
 const js = fs.readFileSync(path.join(SRC, 'assets/js/site.js'), 'utf8');
 const V = hash(css + js);
+const IV = hash(fs.readFileSync(path.join(SRC, 'assets/img/favicon.svg'), 'utf8') + fs.readFileSync(path.join(SRC, 'assets/img/logo-512.png')).length);
 const logo = fs.readFileSync(path.join(SRC, 'assets/img/logo-inline.svg'), 'utf8');
 const heroOf = p => fs.existsSync(path.join(SRC, 'assets/hero', p.key + '.webp')) ? `/assets/hero/${p.key}.webp` : null;
 
@@ -245,10 +246,10 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${si
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico?v=${IV}" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=${IV}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=${IV}">
+<link rel="manifest" href="/manifest.webmanifest?v=${IV}">
 <link rel="stylesheet" href="/assets/css/site.css?v=${V}">
 ${hero && ['guide', 'brand'].includes(p.type) ? `<link rel="preload" as="image" href="${hero}">` : ''}
 <script>try{if(sessionStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
@@ -323,8 +324,8 @@ for (const f of ['favicon.svg', 'favicon.ico']) if (fs.existsSync(path.join(SRC,
 const indexable = pages.filter(p => !p.noindex);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p => `  <url><loc>${site.url}${p.path}</loc><lastmod>${p.updated || p.date}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /scripts/\n\nSitemap: ${site.url}/sitemap.xml\n`);
-write('manifest.webmanifest', JSON.stringify({ name: 'PDIGURU', short_name: 'PDIGURU', start_url: '/pdi-checklist-for-cars-in-india/', display: 'standalone', background_color: '#ffffff', theme_color: site.themeColor, icons: [{ src: '/assets/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/img/logo-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1));
-const offline = [url('checklist'), url('date-check'), url('ev-pdi-checklist'), url('bike-checklist'), url('pdi-report'), `/assets/css/site.css?v=${V}`, `/assets/js/site.js?v=${V}`, '/favicon.svg'];
+write('manifest.webmanifest', JSON.stringify({ name: 'PDIGURU', short_name: 'PDIGURU', start_url: '/pdi-checklist-for-cars-in-india/', display: 'standalone', background_color: '#ffffff', theme_color: site.themeColor, icons: [{ src: `/assets/img/icon-192.png?v=${IV}`, sizes: '192x192', type: 'image/png' }, { src: `/assets/img/logo-512.png?v=${IV}`, sizes: '512x512', type: 'image/png' }] }, null, 1));
+const offline = [url('checklist'), url('date-check'), url('ev-pdi-checklist'), url('bike-checklist'), url('pdi-report'), `/assets/css/site.css?v=${V}`, `/assets/js/site.js?v=${V}`, `/favicon.svg?v=${IV}`];
 write('sw.js', `const C='pdiguru-${V}';const PRE=${JSON.stringify(offline)};
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -371,8 +372,13 @@ RewriteRule ^(.*)$ /$1/ [R=301,L]
 Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
-<FilesMatch "\\.(css|js|svg|png|jpg|webp|ico|woff2)$">
+# CSS and JS are versioned (?v=), so they can be cached for a year
+<FilesMatch "\\.(css|js|woff2)$">
 Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+# Images, icons and PDFs keep their names when redrawn, so re-check daily
+<FilesMatch "\\.(svg|png|jpg|webp|ico|pdf)$">
+Header set Cache-Control "public, max-age=86400"
 </FilesMatch>
 <FilesMatch "\\.(html|xml|txt|webmanifest)$|^sw\\.js$">
 Header set Cache-Control "public, max-age=300, must-revalidate"
