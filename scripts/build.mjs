@@ -184,17 +184,19 @@ const adSlot = name => site.adsEnabled && site.adsenseClient ? `<div class="ad" 
 const css = fs.readFileSync(path.join(SRC, 'assets/css/site.css'), 'utf8');
 const js = fs.readFileSync(path.join(SRC, 'assets/js/site.js'), 'utf8');
 const V = hash(css + js);
-const logo = `<svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--brand)"/><path d="M20 7l10 4v8c0 7-4.4 12-10 14-5.6-2-10-7-10-14v-8z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M15 20l3.6 3.6L25.5 16.5" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const logo = fs.readFileSync(path.join(SRC, 'assets/img/logo-inline.svg'), 'utf8');
+const heroOf = p => fs.existsSync(path.join(SRC, 'assets/hero', p.key + '.webp')) ? `/assets/hero/${p.key}.webp` : null;
 
 function layout(p, body, extra) {
   const canonical = site.url + p.path;
+  const hero = heroOf(p); const ogImg = site.url + (hero || '/assets/img/og.png');
   const title = p.seoTitle || `${p.title} | ${site.name}`;
   const crumbs = p.path === '/' ? [] : [['Home', '/'], ...(p.parent ? [[byKey[p.parent].card || byKey[p.parent].title, url(p.parent)]] : []), [p.crumb || p.card || p.title, p.path]];
   const ld = [];
   ld.push({ '@context': 'https://schema.org', '@type': 'Organization', '@id': site.url + '/#org', name: site.name, url: site.url + '/', logo: site.url + '/assets/img/logo-512.png', email: site.email });
   if (p.path === '/') ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url + '/', inLanguage: 'en-IN', publisher: { '@id': site.url + '/#org' } });
   if (crumbs.length) ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, u], k) => ({ '@type': 'ListItem', position: k + 1, name: n, item: site.url + u })) });
-  if (['guide', 'brand'].includes(p.type)) ld.push({ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated || p.date, author: { '@type': 'Organization', name: 'PDIGURU Editorial', url: site.url + '/about/' }, publisher: { '@id': site.url + '/#org' }, mainEntityOfPage: canonical, image: site.url + '/assets/img/og.png', inLanguage: 'en-IN' });
+  if (['guide', 'brand'].includes(p.type)) ld.push({ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated || p.date, author: { '@type': 'Organization', name: 'PDIGURU Editorial', url: site.url + '/about/' }, publisher: { '@id': site.url + '/#org' }, mainEntityOfPage: canonical, image: ogImg, inLanguage: 'en-IN' });
   if (p.type === 'tool') ld.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: p.card || p.title, url: canonical, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, description: p.description });
   if (extra.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: extra.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.join(' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '') } })) });
 
@@ -223,13 +225,16 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${si
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.description)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${site.url}/assets/img/og.png">
+<meta property="og:image" content="${ogImg}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/css/site.css?v=${V}">
+${hero && ['guide', 'brand'].includes(p.type) ? `<link rel="preload" as="image" href="${hero}">` : ''}
 <script>try{if(sessionStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 ${adsHead}
@@ -237,7 +242,7 @@ ${adsHead}
 <body class="t-${p.type}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="/" aria-label="${site.name} home">${logo}<span>PDI<b>GURU</b></span></a>
+<a class="logo" href="/" aria-label="${site.name} home">${logo}</a>
 <nav class="nav" id="nav" aria-label="Main">${nav}</nav>
 <button class="icon theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button>
 <button class="icon menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -246,6 +251,7 @@ ${adsHead}
 ${crumbs.length ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.map(([n, u], k) => k === crumbs.length - 1 ? `<li aria-current="page">${esc(n)}</li>` : `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ol></nav>` : ''}
 <article class="${p.type}">
 ${p.hideH1 ? '' : `<header class="ph"><h1>${esc(p.h1 || p.title)}</h1>${p.lede ? `<p class="lede">${inline(p.lede)}</p>` : ''}${dateLine}</header>`}
+${hero && ['guide', 'brand'].includes(p.type) ? `<figure class="hero-img"><img src="${hero}" width="1200" height="630" alt="${esc(p.h1 || p.title)}" fetchpriority="high" decoding="async"></figure>` : ''}
 ${toc}
 ${body}
 ${sources.length ? `<section class="sources"><h2 id="sources">Sources</h2><ul>${sources.map(([t, u]) => `<li><a href="${u}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join('')}</ul><p class="small">Checked ${fmtDate(p.updated || p.date)}. Rules and portals change; if something here looks out of date, <a href="/contact/">tell us</a>.</p></section>` : ''}
@@ -254,7 +260,7 @@ ${related.length ? `<aside class="related"><h2>Read next</h2><div class="cards">
 ${adSlot('footer')}
 </main>
 <footer class="foot"><div class="wrap">
-<div><a class="brand" href="/">${logo}<span>PDI<b>GURU</b></span></a><p>${esc(site.tagline)}. Free, independent and not linked to any carmaker or dealer.</p></div>
+<div><a class="logo" href="/" aria-label="${site.name} home">${logo}</a><p>${esc(site.tagline)}. Free, independent and not linked to any carmaker or dealer.</p></div>
 <nav aria-label="Tools and guides"><strong>Tools</strong><a href="${url('checklist')}">PDI Checklist</a><a href="${url('date-check')}">Manufacturing Date Check</a><a href="${url('ev-pdi-checklist')}">EV PDI Checklist</a></nav>
 <nav aria-label="Guides"><strong>Guides</strong><a href="${url('what-is-pdi')}">What is PDI?</a><a href="${url('how-pdi-is-done')}">How PDI is done</a><a href="${url('used-car-checklist')}">Used car checklist</a><a href="${url('guides')}">All guides</a></nav>
 <nav aria-label="Site"><strong>PDIGURU</strong>${site.footer.map(([l, k]) => `<a href="${url(k)}">${l}</a>`).join('')}</nav>

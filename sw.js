@@ -1,4 +1,4 @@
-const C='pdiguru-23291e03';const PRE=["/pdi-checklist-for-cars-in-india/","/car-manufacturing-date-check/","/ev-pdi-checklist/","/assets/css/site.css?v=23291e03","/assets/js/site.js?v=23291e03","/favicon.svg"];
+const C='pdiguru-01c683e0';const PRE=["/pdi-checklist-for-cars-in-india/","/car-manufacturing-date-check/","/ev-pdi-checklist/","/assets/css/site.css?v=01c683e0","/assets/js/site.js?v=01c683e0","/favicon.svg"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;

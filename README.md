@@ -37,3 +37,7 @@ Shortcodes on their own line: `[[cta checklist]]`, `[[cta date-check]]`, `[[cta 
 1. `src/site.json`: add `cloudflareToken` (Cloudflare Web Analytics) and `googleVerification` if Search Console was verified with a meta tag.
 2. Make sure the contact@pdiguru.in mailbox exists.
 3. Ads: set `adsenseClient` and `adsEnabled: true` only after updating the privacy policy.
+
+## Images and logo
+
+`python3 scripts/make-images.py` (needs `pip install cairosvg pillow`) redraws the logo set in `src/brand/`, the favicons, the social image and the 1200×630 hero image for each page listed in `HEROES`. Add a new guide's key, title, label and icon to `HEROES`, run it, then run the build: a guide or brand page shows `src/assets/hero/<key>.webp` under its title and uses it as the share image automatically.
