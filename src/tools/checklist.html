@@ -1,0 +1,16 @@
+<div id="checklist-tool" data-store="pdiguru-checklist">
+<div class="setup">
+  {{filters}}
+  <div class="tb-btns"><button type="button" class="btn small" id="cl-print">Print or save as PDF</button><button type="button" class="btn small ghost" id="cl-reset">Clear</button></div>
+  <p class="privacy no-print">🔒 Your ticks stay on this phone only. Nothing is uploaded. It keeps working without a signal once the page has loaded.</p>
+</div>
+<div class="toolbar"><div class="prog"><span id="cl-done">0 checked</span><div class="bar" aria-hidden="true"><i id="cl-bar"></i></div></div></div>
+<div id="cl-issues" class="issues" hidden>
+  <h2>Problems you marked</h2>
+  <ol id="cl-issue-list"></ol>
+  <button type="button" class="btn small no-print" id="cl-copy">Share or copy the list</button>
+  <p class="small">Send this to your sales advisor and ask for every item to be written on the delivery note.</p>
+</div>
+{{checklist}}
+<section class="cl-sec" id="sec-notes"><h2>Your notes</h2><textarea id="cl-notes" class="note-box" placeholder="Odometer reading, names, promises made by the dealer…" aria-label="Your notes"></textarea></section>
+</div>

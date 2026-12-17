@@ -1,0 +1,66 @@
+{
+  "checked": "2026-12-17",
+  "yearCodes": "ABCDEFGHJKLMNPRSTVWXY123456789",
+  "yearStart": 2010,
+  "monthLetters": "ABCDEFGHJKLM",
+  "brands": [
+    {
+      "id": "maruti", "name": "Maruti Suzuki", "wmi": ["MA3", "MBH"],
+      "length": "17", "year": 10, "month": 11, "monthCodes": "letters",
+      "where": "Usually in the engine bay; also below the windscreen, on the driver's door frame or under the spare wheel.",
+      "note": "On some newer Nexa and Arena models the 10th and 11th characters read 00 or 11. In that case, look at the VIN marking in the engine bay and read the two characters after the X: the first is the month and the second is the year (for example BR = February 2024).",
+      "alt": true
+    },
+    {
+      "id": "tata", "name": "Tata Motors", "wmi": ["MAT"],
+      "length": "17", "year": 10, "month": 12, "monthCodes": "tata",
+      "where": "Usually on the driver's door frame; also below the windscreen, in the engine bay or near the spare wheel.",
+      "note": "Tata's reported month letters skip L and M (October is K, November N, December P). Confirm with the label on the door frame or with Form 22."
+    },
+    {
+      "id": "hyundai", "name": "Hyundai", "wmi": ["MAL"],
+      "length": "19", "year": 10, "month": 19, "monthCodes": "letters",
+      "where": "The full 19-character number is usually stamped under the driver's seat or on the floor. The papers may show only 17 characters.",
+      "note": "The month is the 19th character, so you need the full number from the car, not the 17-character VIN on the papers."
+    },
+    {
+      "id": "kia", "name": "Kia", "wmi": ["MZB"],
+      "length": "19", "year": 10, "month": 19, "monthCodes": "letters",
+      "where": "On the label on the driver's side door pillar; the full number is stamped on the body.",
+      "note": "The 10th character is the model year, which is usually but not always the build year. The month is the 19th character of the full number."
+    },
+    {
+      "id": "mahindra", "name": "Mahindra", "wmi": ["MA1"],
+      "length": "17", "year": 10, "month": 12, "monthCodes": "letters",
+      "where": "Usually on the chassis near the front, on the door frame or under the bonnet.",
+      "note": ""
+    },
+    {
+      "id": "honda", "name": "Honda", "wmi": ["MAK"],
+      "length": "17", "year": 10, "month": 9, "monthCodes": "letters",
+      "where": "On the door frame label and stamped on the body.",
+      "note": ""
+    },
+    {
+      "id": "toyota", "name": "Toyota", "wmi": ["MBJ"],
+      "length": "22", "year": "21-22", "month": "19-20", "monthCodes": "numeric",
+      "where": "The longer frame number on the car ends with the month and year as numbers, for example ~1224 means December 2024.",
+      "note": "Toyota uses a longer frame number. Use the full number from the car, not the 17-character VIN."
+    },
+    {
+      "id": "skoda", "name": "Skoda / Volkswagen (2021 onwards)", "wmi": ["MEX"],
+      "length": "17", "year": 10, "month": 6, "monthCodes": "letters",
+      "where": "Below the windscreen and on the door pillar label.",
+      "note": ""
+    }
+  ],
+  "tataMonths": {"A": 1, "B": 2, "C": 3, "D": 4, "E": 5, "F": 6, "G": 7, "H": 8, "J": 9, "K": 10, "N": 11, "P": 12},
+  "sources": [
+    ["V3Cars: decode Maruti Suzuki VIN", "https://www.v3cars.com/car-guide/how-to-find-maruti-suzuki-vehicle-manufacturing-date-with-vin-number"],
+    ["V3Cars: decode Tata VIN", "https://www.v3cars.com/car-guide/how-to-decode-tata-vin-number-and-find-manufacturing-date"],
+    ["V3Cars: decode Hyundai VIN", "https://www.v3cars.com/car-guide/how-to-find-hyundai-vehicle-manufacturing-date-with-vin-number"],
+    ["V3Cars: decode Toyota VIN", "https://www.v3cars.com/car-guide/how-to-decode-toyota-vin-number-find-manufacturing-date"],
+    ["Team-BHP: find your car's date of manufacture", "https://www.team-bhp.com/node/1767"],
+    ["Royal Sundaram: how to check the manufacturing date of a car", "https://www.royalsundaram.in/knowledge-centre/car/how-to-check-the-manufacturing-date-of-car"]
+  ]
+}

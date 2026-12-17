@@ -1,0 +1,181 @@
+{
+  "updated": "2026-12-17",
+  "filters": [
+    {"key": "fuel", "label": "Fuel", "options": [["petrol", "Petrol"], ["diesel", "Diesel"], ["cng", "CNG"], ["ev", "Electric"]]},
+    {"key": "gear", "label": "Gearbox", "options": [["manual", "Manual"], ["at", "Automatic"]]},
+    {"key": "extra", "label": "Features", "multi": true, "options": [["sunroof", "Sunroof"], ["adas", "ADAS / 360 camera"]]}
+  ],
+  "sections": [
+    {
+      "id": "prep",
+      "title": "Before you go",
+      "intro": "Ten minutes of preparation saves an hour of arguing at the yard.",
+      "items": [
+        {"id": "p1", "t": "Ask the dealer to show you the car before it is washed, polished or fitted with accessories", "tip": "Fresh polish and film can hide scratches and repaint. Seeing the car first is the single most useful thing you can ask for.", "key": true},
+        {"id": "p2", "t": "Book the inspection in daylight, not late evening", "tip": "Paint defects, colour mismatch and fine scratches are almost invisible under yard lights."},
+        {"id": "p3", "t": "Ask for the VIN (chassis number) in advance", "tip": "You can check the manufacturing month at home with the Date Check tool before you even see the car."},
+        {"id": "p4", "t": "Carry a torch (or phone light), a cloth, your booking papers and a charged phone", "tip": "A tyre pressure gauge and a cheap OBD scanner are useful extras, not must-haves."},
+        {"id": "p5", "t": "Take one person with you", "tip": "One of you inspects while the other talks to the sales team, so you are not rushed."}
+      ]
+    },
+    {
+      "id": "docs",
+      "title": "Paperwork and identity",
+      "intro": "Do this first. If the numbers do not match, the rest does not matter.",
+      "items": [
+        {"id": "d1", "t": "VIN on the car matches the invoice, Form 21, Form 22 and insurance", "tip": "Check the VIN plate or stamping on the car itself, not only the sticker in the papers. One wrong character means it is a different car.", "key": true},
+        {"id": "d2", "t": "Engine number (motor number on an EV) matches the papers", "tip": "It is stamped on the engine or motor and printed on Form 21 and the insurance policy.", "key": true},
+        {"id": "d3", "t": "Manufacturing month is what you expected", "tip": "An older car is not necessarily a bad car, but you should know its age before you sign and ask about it.", "key": true, "link": "date-check"},
+        {"id": "d4", "t": "Model, variant, colour and fuel type match your booking", "tip": "Check the variant badge and the feature list, not just the colour."},
+        {"id": "d5", "t": "Invoice price breakup is clear (ex-showroom, road tax, insurance, accessories, extended warranty)", "tip": "Ask for anything bundled without your consent, such as accessory kits or fees, to be removed or explained in writing."},
+        {"id": "d6", "t": "Insurance policy shows the right name, address, nominee, IDV and add-ons", "tip": "A spelling mistake today becomes a claim problem later."},
+        {"id": "d7", "t": "Temporary registration or registration details are correct", "tip": "Name, address and vehicle details must match your ID."},
+        {"id": "d8", "t": "Warranty booklet, owner's manual and service book are in the car", "tip": "Extended warranty and roadside assistance papers too, if you paid for them."},
+        {"id": "d9", "t": "Two keys are handed over and both work", "tip": "Test lock, unlock and start with each key before you leave."}
+      ]
+    },
+    {
+      "id": "body",
+      "title": "Body and paint",
+      "intro": "Walk around the car slowly, then do it again from a crouch. Look along the panels, not straight at them.",
+      "items": [
+        {"id": "b1", "t": "No dents, deep scratches or chips on any panel, including the roof", "tip": "Hold your phone above the roof and take a photo if you cannot see it.", "key": true},
+        {"id": "b2", "t": "Panel gaps look even on both sides (bonnet, doors, boot)", "tip": "Compare left with right. A gap that is wider on one side can mean a panel was refitted."},
+        {"id": "b3", "t": "Colour matches across bumpers and panels", "tip": "Plastic bumpers can look slightly different from metal panels, but a clear shade difference between two metal panels is a warning sign."},
+        {"id": "b4", "t": "No paint overspray on rubber seals, trims or badges", "tip": "Overspray and masking-tape lines are classic signs of a repaint.", "key": true},
+        {"id": "b5", "t": "No uneven paint texture, runs or swirl marks from heavy polishing", "tip": "Look at reflections. A wavy or orange-peel patch on one panel is worth asking about."},
+        {"id": "b6", "t": "Doors, bonnet and boot open and shut smoothly and line up", "tip": "Open every door fully and check the hinges and the door edges for chips."},
+        {"id": "b7", "t": "Glass is free of chips and cracks, and the glass markings look consistent", "tip": "Each window carries a small printed marking. A window from a different maker can mean it was replaced."},
+        {"id": "b8", "t": "Badges, mirrors and wipers are correct for the variant and undamaged", "tip": ""},
+        {"id": "b9", "t": "Bumper lips and side skirts are not scraped underneath", "tip": "Crouch and look. Transport and yard damage often hides under the front bumper."},
+        {"id": "b10", "t": "Underbody shows no fresh dents, leaks or hanging parts", "tip": "Light surface rust on brake discs is normal on a car that has been standing. Heavy rust on body parts is not."}
+      ]
+    },
+    {
+      "id": "lights",
+      "title": "Lights",
+      "intro": "Ask someone to stand outside while you switch each one on.",
+      "items": [
+        {"id": "l1", "t": "Headlights work on low and high beam, and DRLs work", "tip": ""},
+        {"id": "l2", "t": "Indicators, hazard lights and side indicators work on both sides", "tip": ""},
+        {"id": "l3", "t": "Brake lights (including the high-mounted one) and reverse lights work", "tip": "", "key": true},
+        {"id": "l4", "t": "Fog lamps, number plate light, cabin and boot lights work", "tip": ""},
+        {"id": "l5", "t": "No moisture or fogging inside the lamp housings", "tip": "Condensation inside a headlamp or tail lamp usually means a seal problem."}
+      ]
+    },
+    {
+      "id": "tyres",
+      "title": "Tyres, wheels and tools",
+      "intro": "",
+      "items": [
+        {"id": "t1", "t": "All tyres are the same brand, size and pattern, including the spare", "tip": ""},
+        {"id": "t2", "t": "Tyre date codes are recent", "tip": "The last four digits after DOT show the week and year of manufacture, for example 1426 is week 14 of 2026.", "key": true, "link": "date-check"},
+        {"id": "t3", "t": "No cuts, bulges or scuffs on the sidewalls", "tip": ""},
+        {"id": "t4", "t": "Alloy or steel wheels have no kerb rash or scratches", "tip": ""},
+        {"id": "t5", "t": "Spare wheel (or puncture kit), jack, wheel spanner and towing hook are in the car", "tip": ""},
+        {"id": "t6", "t": "Tyre pressures match the label on the door frame", "tip": "Cars are sometimes over-inflated for transport."}
+      ]
+    },
+    {
+      "id": "engine",
+      "title": "Under the bonnet",
+      "only": ["petrol", "diesel", "cng"],
+      "intro": "You are looking for anything that is missing, leaking or loose. You do not need to be a mechanic.",
+      "items": [
+        {"id": "e1", "t": "Engine oil, coolant, brake fluid and washer fluid are between min and max", "tip": "Check on level ground with the engine off.", "key": true},
+        {"id": "e2", "t": "No oil or coolant leaks, wet patches or stains", "tip": "Also look at the ground under the car where it was parked."},
+        {"id": "e3", "t": "Battery terminals are clean and the battery date sticker is recent", "tip": ""},
+        {"id": "e4", "t": "No loose wires, chewed pipes or rodent nests", "tip": "Cars that stand in open yards can attract rodents."}
+      ]
+    },
+    {
+      "id": "cng",
+      "title": "CNG kit",
+      "only": ["cng"],
+      "intro": "",
+      "items": [
+        {"id": "g1", "t": "CNG cylinder certificate and test date are in the papers", "tip": "Keep this document safe; you will need it for future tests and at some fuel stations.", "key": true},
+        {"id": "g2", "t": "Cylinder is firmly mounted and the boot cover fits", "tip": ""},
+        {"id": "g3", "t": "No smell of gas around the boot, filler or engine bay", "tip": "If you smell gas, stop the inspection and tell the dealer immediately.", "key": true},
+        {"id": "g4", "t": "Car switches between petrol and CNG smoothly and the CNG gauge works", "tip": ""}
+      ]
+    },
+    {
+      "id": "ev",
+      "title": "Electric car checks",
+      "only": ["ev"],
+      "intro": "An EV has fewer moving parts, but the battery and charging gear need their own checks.",
+      "items": [
+        {"id": "v1", "t": "State of charge and estimated range are shown and look sensible", "tip": "A car delivered at a very low charge should be charged before you drive away.", "key": true},
+        {"id": "v2", "t": "No battery, charging or high-voltage warning lights after start", "tip": "", "key": true},
+        {"id": "v3", "t": "Portable charger and cable are in the box and undamaged", "tip": ""},
+        {"id": "v4", "t": "Charging starts on the dealer's charger (AC, and DC if supported)", "tip": "Watch the car accept charge for a minute. Check the charging flap and port for damage.", "key": true},
+        {"id": "v5", "t": "Orange high-voltage cables and connectors look undamaged", "tip": "Look only. Never touch or unplug high-voltage parts."},
+        {"id": "v6", "t": "Regenerative braking modes and drive modes work", "tip": ""},
+        {"id": "v7", "t": "Battery warranty terms are in writing", "tip": "Read the battery warranty section in the booklet: years, kilometres and what counts as a covered loss of capacity."},
+        {"id": "v8", "t": "Home charger (wallbox) installation is booked or confirmed in writing", "tip": ""}
+      ],
+      "link": "ev-pdi-checklist"
+    },
+    {
+      "id": "cabin",
+      "title": "Interior",
+      "intro": "",
+      "items": [
+        {"id": "i1", "t": "Seats have no stains, tears or loose stitching", "tip": ""},
+        {"id": "i2", "t": "Every seat adjustment works (slide, recline, height, ventilation if fitted)", "tip": ""},
+        {"id": "i3", "t": "Every seatbelt pulls out, locks on a sharp tug and retracts", "tip": "", "key": true},
+        {"id": "i4", "t": "Dashboard, door pads and roof lining have no scratches or marks", "tip": ""},
+        {"id": "i5", "t": "Carpets are dry and the cabin does not smell damp", "tip": "A damp smell or wet carpet under the mats can mean water got in. Lift the mats.", "key": true},
+        {"id": "i6", "t": "Boot floor and spare-wheel well are dry and clean", "tip": ""}
+      ]
+    },
+    {
+      "id": "features",
+      "title": "Electricals and features",
+      "intro": "Test what you paid for. Use your own phone for Bluetooth and Android Auto or Apple CarPlay.",
+      "items": [
+        {"id": "f1", "t": "Instrument cluster shows no warning lights once the car is running", "tip": "", "key": true},
+        {"id": "f2", "t": "Infotainment screen, Bluetooth, Android Auto / Apple CarPlay and all speakers work", "tip": ""},
+        {"id": "f3", "t": "Every power window goes up and down, including one-touch", "tip": ""},
+        {"id": "f4", "t": "Central locking, keyless entry and push-button start work", "tip": ""},
+        {"id": "f5", "t": "Mirrors adjust and fold", "tip": ""},
+        {"id": "f6", "t": "AC cools quickly, all vents blow, rear AC works if fitted", "tip": "", "key": true},
+        {"id": "f7", "t": "Horn, wipers, washer jets and steering controls work", "tip": ""},
+        {"id": "f8", "t": "Reverse camera and parking sensors work", "tip": ""},
+        {"id": "f9", "t": "USB ports, 12V socket and wireless charger work", "tip": ""},
+        {"id": "f10", "t": "Connected-car app is activated and linked to your phone number", "tip": "Ask the dealer to do it before you leave; it is harder to sort out later."},
+        {"id": "f11", "t": "Sunroof opens, closes and tilts without noise, and its seal is intact", "tip": "", "only": ["sunroof"]},
+        {"id": "f12", "t": "ADAS and 360 camera views show no warnings and look aligned", "tip": "A front camera or radar that was knocked in transit may need recalibration. You cannot test ADAS properly in a yard, so note it for your first highway drive.", "only": ["adas"]}
+      ]
+    },
+    {
+      "id": "drive",
+      "title": "Start-up and short drive",
+      "intro": "Ask for a short drive inside or around the yard. Keep the radio off.",
+      "items": [
+        {"id": "r1", "t": "Note the odometer reading", "tip": "A new car usually shows a small number from factory testing and transport. Ask about anything that looks higher than that.", "key": true},
+        {"id": "r2", "t": "Starts easily with no unusual noise", "tip": ""},
+        {"id": "r3", "t": "Idles smoothly with no vibration or smell", "tip": "", "only": ["petrol", "diesel", "cng"]},
+        {"id": "r4", "t": "Clutch is smooth and all gears including reverse engage easily", "tip": "", "only": ["manual"]},
+        {"id": "r5", "t": "Automatic gearbox engages P, R, N and D without a jerk or delay", "tip": "", "only": ["at"]},
+        {"id": "r6", "t": "Brakes are firm and the car stops in a straight line", "tip": "", "key": true},
+        {"id": "r7", "t": "Steering is centred when driving straight", "tip": ""},
+        {"id": "r8", "t": "Handbrake or electronic parking brake holds the car", "tip": ""},
+        {"id": "r9", "t": "No rattles, squeaks or knocking over bumps", "tip": ""}
+      ]
+    },
+    {
+      "id": "handover",
+      "title": "Handover and sign-off",
+      "intro": "Do not sign that the car was received in good condition until this section is done.",
+      "items": [
+        {"id": "h1", "t": "All accessories you paid for are fitted and listed", "tip": ""},
+        {"id": "h2", "t": "Every problem you found is written on the delivery note before you sign", "tip": "If they say it will be fixed, get the fix and a date in writing.", "key": true},
+        {"id": "h3", "t": "Photos and a short video of the car are saved on your phone", "tip": "Include the odometer, the VIN plate and any damage."},
+        {"id": "h4", "t": "FASTag is active and linked to the car", "tip": ""},
+        {"id": "h5", "t": "You know the first free service due date and kilometres", "tip": ""}
+      ]
+    }
+  ]
+}

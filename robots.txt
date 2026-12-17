@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /src/
+Disallow: /scripts/
+
+Sitemap: https://pdiguru.in/sitemap.xml

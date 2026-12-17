@@ -1,0 +1,26 @@
+{
+  "name": "PDIGURU",
+  "url": "https://pdiguru.in",
+  "tagline": "Inspect your new car with confidence",
+  "description": "Free PDI checklist, manufacturing date check and plain-English guides for new and used car buyers in India.",
+  "email": "contact@pdiguru.in",
+  "locale": "en_IN",
+  "themeColor": "#1546b8",
+  "cloudflareToken": "",
+  "googleVerification": "",
+  "adsenseClient": "",
+  "adsEnabled": false,
+  "nav": [
+    ["PDI Checklist", "checklist"],
+    ["Date Check", "date-check"],
+    ["EV Checklist", "ev-pdi-checklist"],
+    ["By Brand", "brands"],
+    ["Guides", "guides"]
+  ],
+  "footer": [
+    ["About", "about"],
+    ["Contact", "contact"],
+    ["Privacy Policy", "privacy-policy"],
+    ["Disclaimer", "disclaimer"]
+  ]
+}

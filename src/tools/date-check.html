@@ -1,0 +1,19 @@
+<div id="vin-tool">
+<script type="application/json" id="vin-data">{{vinjson}}</script>
+<div class="decoder">
+  <div class="row">
+    <div><label for="vin">VIN or chassis number</label><input id="vin" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="e.g. MA3XXXXXXPH123456"></div>
+    <div><label for="vin-brand">Brand</label><select id="vin-brand" aria-label="Brand"></select></div>
+  </div>
+  <div id="vin-alt-wrap" hidden style="margin-top:12px"><label for="vin-alt">Code after the X in the engine bay (only if places 10–11 read 00 or 11)</label><input id="vin-alt" maxlength="2" placeholder="e.g. BR" autocomplete="off"></div>
+  <div class="vin-chars" id="vin-chars" aria-hidden="true"></div>
+  <div id="vin-out" aria-live="polite"></div>
+  <p class="privacy">🔒 Works in your browser. The number is not sent anywhere.</p>
+</div>
+<h2 id="tyre-date">Tyre date check</h2>
+<p>Every tyre has a four-digit code after the letters DOT on the sidewall. Type it here.</p>
+<div class="decoder">
+  <label for="dot">Last four digits of the DOT code</label><input id="dot" inputmode="numeric" maxlength="4" placeholder="e.g. 1426" autocomplete="off">
+  <div id="dot-out" aria-live="polite"></div>
+</div>
+</div>

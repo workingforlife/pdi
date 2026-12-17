@@ -1,0 +1,30 @@
+{
+  "_note": "Old WordPress URLs. Exact paths 301 to the new page key. Patterns are Apache regex (RedirectMatch).",
+  "exact": {
+    "/why-pdi-is-important-for-car-buyers-in-india-ensure-a-perfect-car-delivery/": "what-is-pdi",
+    "/pre-delivery-inspection-pdi-in-india-essential-guide-for-car-buyers/": "what-is-pdi",
+    "/essential-pre-delivery-inspection-checklist-for-cars-in-india-a-comprehensive-guide/": "checklist",
+    "/comprehensive-pdi-checklist-for-luxury-cars-key-considerations-for-a-flawless-inspection/": "checklist",
+    "/how-to-perform-an-advanced-pdi-the-ultimate-car-inspection-guide/": "how-pdi-is-done",
+    "/the-ultimate-guide-to-final-pdi-and-car-delivery-what-to-expect-in-the-inspection-and-handover-process/": "how-pdi-is-done",
+    "/top-8-common-pdi-mistakes-car-buyers-make-and-how-to-avoid-them/": "how-pdi-is-done",
+    "/how-pdi-affects-your-car-warranty-whats-covered-whats-not-and-how-to-protect-it/": "dealer-complaints",
+    "/what-vehicle-inspection-reports-dont-tell-you-hidden-issues-and-how-to-spot-them/": "used-car-checklist",
+    "/cookies-privacy-policy/": "privacy-policy",
+    "/dmca/": "disclaimer",
+    "/wp-sitemap.xml": "/sitemap.xml",
+    "/sitemap_index.xml": "/sitemap.xml",
+    "/post-sitemap.xml": "/sitemap.xml",
+    "/page-sitemap.xml": "/sitemap.xml",
+    "/category-sitemap.xml": "/sitemap.xml",
+    "/post_tag-sitemap.xml": "/sitemap.xml",
+    "/feed/": "guides"
+  },
+  "patterns": [
+    ["^/tag/.*$", "guides"],
+    ["^/category/.*$", "guides"],
+    ["^/blogs/page/.*$", "guides"],
+    ["^/author/.*$", "about"],
+    ["^/(.+)/feed/?$", "/$1/"]
+  ]
+}

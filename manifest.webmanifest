@@ -1,0 +1,20 @@
+{
+ "name": "PDIGURU",
+ "short_name": "PDIGURU",
+ "start_url": "/pdi-checklist-for-cars-in-india/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#1546b8",
+ "icons": [
+  {
+   "src": "/assets/img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/img/logo-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

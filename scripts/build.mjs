@@ -1,0 +1,379 @@
+// PDIGURU static site build. Run: node scripts/build.mjs
+// Reads src/, writes the public site into the repo root (Hostinger serves the root).
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SRC = path.join(ROOT, 'src');
+const OUT = process.env.OUT ? path.resolve(process.env.OUT) : ROOT;
+const site = JSON.parse(fs.readFileSync(path.join(SRC, 'site.json'), 'utf8'));
+const checklist = JSON.parse(fs.readFileSync(path.join(SRC, 'data/checklist.json'), 'utf8'));
+const vin = JSON.parse(fs.readFileSync(path.join(SRC, 'data/vin.json'), 'utf8'));
+const redirects = JSON.parse(fs.readFileSync(path.join(SRC, 'data/redirects.json'), 'utf8'));
+const TODAY = new Date().toISOString().slice(0, 10);
+const errors = [], warnings = [];
+
+// ---------- helpers ----------
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const readDir = d => fs.existsSync(d) ? fs.readdirSync(d).filter(f => f.endsWith('.md')).map(f => path.join(d, f)) : [];
+const hash = s => crypto.createHash('md5').update(s).digest('hex').slice(0, 8);
+const fmtDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+function frontMatter(raw, file) {
+  const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!m) { errors.push(`${file}: missing front matter`); return [{}, raw]; }
+  const data = {}; let cur = null;
+  for (const line of m[1].split('\n')) {
+    if (/^\s*-\s+/.test(line) && cur) { data[cur].push(line.replace(/^\s*-\s+/, '').trim()); continue; }
+    const kv = line.match(/^([A-Za-z_][\w-]*):\s*(.*)$/);
+    if (!kv) continue;
+    cur = kv[1];
+    data[cur] = kv[2] === '' ? [] : kv[2].trim().replace(/^"(.*)"$/, '$1');
+  }
+  return [data, m[2]];
+}
+
+// ---------- load content ----------
+const pages = [];
+for (const [dir, type] of [['guides', 'guide'], ['brands', 'brand'], ['pages', 'page'], ['tools', 'tool']]) {
+  for (const f of readDir(path.join(SRC, 'content', dir))) {
+    const [fm, body] = frontMatter(fs.readFileSync(f, 'utf8'), f);
+    if (fm.hold === 'true') continue;
+    pages.push({ ...fm, type: fm.type || type, body, file: path.relative(ROOT, f) });
+  }
+}
+const byKey = Object.fromEntries(pages.map(p => [p.key, p]));
+for (const p of pages) {
+  for (const k of ['key', 'path', 'title', 'description']) if (!p[k]) errors.push(`${p.file}: missing ${k}`);
+  if (p.path && !/^\/([a-z0-9-]+\/)*$/.test(p.path)) errors.push(`${p.file}: bad path ${p.path}`);
+}
+const url = key => {
+  if (key.startsWith('/')) return key;
+  const p = byKey[key];
+  if (!p) { errors.push(`unknown page key: ${key}`); return '/'; }
+  return p.path;
+};
+
+// ---------- markdown ----------
+function inline(s) {
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, h) => {
+    if (h.startsWith('page:')) { const [k, frag] = h.slice(5).split('#'); return `<a href="${url(k)}${frag ? '#' + frag : ''}">${t}</a>`; }
+    if (/^https?:/.test(h)) return `<a href="${h}" rel="noopener" target="_blank">${t}</a>`;
+    return `<a href="${h}">${t}</a>`;
+  });
+  return s;
+}
+const slugify = s => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function markdown(src, page) {
+  const lines = src.replace(/\r/g, '').split('\n');
+  const out = []; const toc = []; const faq = [];
+  let i = 0, inFaq = false, lastQ = null;
+  const para = [];
+  const flush = () => { if (para.length) { const h = inline(para.join(' ')); out.push(`<p>${h}</p>`); if (inFaq && lastQ) lastQ.a.push(para.join(' ')); para.length = 0; } };
+  while (i < lines.length) {
+    const L = lines[i];
+    if (!L.trim()) { flush(); i++; continue; }
+    let m;
+    if (/^<[a-z!]/.test(L)) { flush(); const raw = []; while (i < lines.length && lines[i].trim()) { raw.push(lines[i].replace(/\{\{url:([\w-]+)\}\}/g, (_, k) => url(k))); i++; } out.push(raw.join('\n')); continue; }
+    if ((m = L.match(/^\[\[(\S+)\s*(.*?)\]\]$/))) { flush(); out.push(shortcode(m[1], m[2].trim(), page)); i++; continue; }
+    if ((m = L.match(/^(#{2,3})\s+(.*)$/))) {
+      flush();
+      const lvl = m[1].length, txt = m[2], id = slugify(txt);
+      if (lvl === 2) { inFaq = /frequently asked|^faq/i.test(txt); toc.push([id, txt]); lastQ = null; }
+      if (lvl === 3 && inFaq) { lastQ = { q: txt, a: [] }; faq.push(lastQ); }
+      out.push(`<h${lvl} id="${id}">${inline(txt)}</h${lvl}>`); i++; continue;
+    }
+    if (/^\s*[-*]\s+/.test(L) || /^\s*\d+\.\s+/.test(L)) {
+      flush();
+      const ordered = /^\s*\d+\./.test(L); const items = [];
+      while (i < lines.length && (/^\s*[-*]\s+/.test(lines[i]) || /^\s*\d+\.\s+/.test(lines[i]))) {
+        items.push(lines[i].replace(/^\s*([-*]|\d+\.)\s+/, '')); i++;
+      }
+      if (inFaq && lastQ) lastQ.a.push(items.join('. '));
+      out.push(`<${ordered ? 'ol' : 'ul'}>${items.map(t => `<li>${inline(t)}</li>`).join('')}</${ordered ? 'ol' : 'ul'}>`); continue;
+    }
+    if (/^\|/.test(L)) {
+      flush(); const rows = [];
+      while (i < lines.length && /^\|/.test(lines[i])) { rows.push(lines[i]); i++; }
+      const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      const head = cells(rows[0]); const body = rows.slice(2).map(cells);
+      out.push(`<div class="table"><table><thead><tr>${head.map(h => `<th>${inline(h)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      continue;
+    }
+    if (/^>\s?/.test(L)) {
+      flush(); const q = [];
+      while (i < lines.length && /^>\s?/.test(lines[i])) { q.push(lines[i].replace(/^>\s?/, '')); i++; }
+      const warn = /^\*\*(warning|safety)/i.test(q[0]);
+      out.push(`<aside class="callout${warn ? ' warn' : ''}"><p>${inline(q.join(' '))}</p></aside>`); continue;
+    }
+    para.push(L.trim()); i++;
+  }
+  flush();
+  return { html: out.join('\n'), toc, faq };
+}
+
+// ---------- shortcodes ----------
+function shortcode(name, arg, page) {
+  switch (name) {
+    case 'cta': {
+      const c = {
+        checklist: ['Open the interactive PDI checklist', 'Tick items off on your phone at the showroom. Works offline, nothing is uploaded.', 'checklist'],
+        'date-check': ['Check the manufacturing date', 'Paste the VIN or chassis number to see the build month and year.', 'date-check'],
+        ev: ['EV PDI checklist', 'Battery, charging and high-voltage checks for electric cars.', 'ev-pdi-checklist'],
+        complaints: ['Found a problem?', 'How to refuse delivery, get it in writing and escalate.', 'dealer-complaints']
+      }[arg];
+      if (!c) { errors.push(`${page.file}: unknown cta ${arg}`); return ''; }
+      return `<a class="cta" href="${url(c[2])}"><strong>${c[0]}</strong><span>${c[1]}</span></a>`;
+    }
+    case 'year-table': {
+      const rows = []; for (let y = 2016; y <= 2030; y++) rows.push([vin.yearCodes[y - vin.yearStart], y]);
+      const half = Math.ceil(rows.length / 2);
+      return `<div class="table"><table class="codes"><thead><tr><th>10th character</th><th>Year</th><th>10th character</th><th>Year</th></tr></thead><tbody>${rows.slice(0, half).map((r, k) => `<tr><td><code>${r[0]}</code></td><td>${r[1]}</td>${rows[k + half] ? `<td><code>${rows[k + half][0]}</code></td><td>${rows[k + half][1]}</td>` : '<td></td><td></td>'}</tr>`).join('')}</tbody></table></div>`;
+    }
+    case 'month-table': {
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      let pairs;
+      if (arg === 'tata') pairs = Object.entries(vin.tataMonths).map(([c, n]) => [c, months[n - 1]]);
+      else pairs = [...vin.monthLetters].map((c, k) => [c, months[k]]);
+      return `<div class="table"><table class="codes"><thead><tr><th>Code</th><th>Month</th><th>Code</th><th>Month</th></tr></thead><tbody>${pairs.slice(0, 6).map((r, k) => `<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td><code>${pairs[k + 6][0]}</code></td><td>${pairs[k + 6][1]}</td></tr>`).join('')}</tbody></table></div>`;
+    }
+    case 'vin-brands': {
+      return `<div class="table"><table><thead><tr><th>Brand</th><th>Starts with</th><th>Year</th><th>Month</th></tr></thead><tbody>${vin.brands.map(b => `<tr><td>${esc(b.name)}</td><td><code>${b.wmi.join(', ')}</code></td><td>${typeof b.year === 'number' ? b.year + 'th character' : 'characters ' + b.year}</td><td>${typeof b.month === 'number' ? b.month + 'th character' : 'characters ' + b.month}</td></tr>`).join('')}</tbody></table></div>`;
+    }
+    case 'brand-vin': {
+      const b = vin.brands.find(x => x.id === arg); if (!b) { errors.push(`${page.file}: unknown brand ${arg}`); return ''; }
+      return `<dl class="facts"><div><dt>VIN starts with</dt><dd><code>${b.wmi.join('</code> or <code>')}</code></dd></div><div><dt>Year</dt><dd>${b.year}th character</dd></div><div><dt>Month</dt><dd>${typeof b.month === 'number' ? b.month + 'th character' : 'characters ' + b.month}</dd></div><div><dt>Where to find it</dt><dd>${esc(b.where)}</dd></div></dl>${b.note ? `<aside class="callout"><p>${esc(b.note)}</p></aside>` : ''}`;
+    }
+    case 'tool': {
+      const f = path.join(SRC, 'tools', arg + '.html');
+      if (!fs.existsSync(f)) { errors.push(`missing tool ${arg}`); return ''; }
+      let h = fs.readFileSync(f, 'utf8');
+      if (page.only === 'ev') h = h.replace('data-store="pdiguru-checklist"', 'data-store="pdiguru-checklist-ev" data-fuel="ev"');
+      return h.replace(/\{\{checklist\}\}/g, renderChecklist(page.only)).replace(/\{\{filters\}\}/g, renderFilters(page.only)).replace(/\{\{vinjson\}\}/g, JSON.stringify(vin).replace(/</g, '\\u003c'));
+    }
+    case 'list': {
+      const sel = pages.filter(p => p.type === arg && !p.unlisted).sort((a, b) => (+a.order || 99) - (+b.order || 99));
+      return `<div class="cards">${sel.map(p => `<a class="card" href="${p.path}"><strong>${esc(p.card || p.title)}</strong><span>${esc(p.description)}</span></a>`).join('')}</div>`;
+    }
+    case 'ad': return adSlot(arg || 'inline');
+    default: errors.push(`${page.file}: unknown shortcode ${name}`); return '';
+  }
+}
+
+function renderFilters(only) {
+  const fl = only === 'ev' ? checklist.filters.filter(f => f.key === 'extra') : checklist.filters;
+  return `<div class="filters" role="group" aria-label="Show checks for my car">${fl.map(f => `<fieldset><legend>${f.label}</legend>${f.options.map(([v, l]) => `<label class="chip"><input type="${f.multi ? 'checkbox' : 'radio'}" name="${f.key}" value="${v}"${!f.multi && v === f.options[0][0] ? ' checked' : ''}><span>${l}</span></label>`).join('')}</fieldset>`).join('')}</div>`;
+}
+function renderChecklist(only) {
+  const secs = only === 'ev' ? checklist.sections.filter(s => !s.only || s.only.includes('ev')) : checklist.sections;
+  return secs.map(s => {
+    const items = s.items.filter(it => only !== 'ev' || !it.only || it.only.includes('ev') || it.only.some(x => ['sunroof', 'adas', 'at'].includes(x)));
+    return `<section class="cl-sec" id="sec-${s.id}"${s.only ? ` data-only="${s.only.join(' ')}"` : ''}><h2>${esc(s.title)} <span class="count" aria-live="polite"></span></h2>${s.intro ? `<p class="intro">${esc(s.intro)}</p>` : ''}<ol class="cl">${items.map(it => `<li class="item${it.key ? ' key' : ''}" data-id="${it.id}"${it.only ? ` data-only="${it.only.join(' ')}"` : ''}><div class="it-text"><span class="t">${esc(it.t)}${it.key ? ' <span class="badge">Must check</span>' : ''}</span>${it.tip ? `<span class="tip">${esc(it.tip)}${it.link ? ` <a href="${url(it.link)}">How to check</a>` : ''}</span>` : (it.link ? `<span class="tip"><a href="${url(it.link)}">How to check</a></span>` : '')}</div><div class="it-btns" hidden><button type="button" class="ok" aria-pressed="false" aria-label="OK: ${esc(it.t)}">OK</button><button type="button" class="bad" aria-pressed="false" aria-label="Problem: ${esc(it.t)}">Issue</button></div></li>`).join('')}</ol></section>`;
+  }).join('\n');
+}
+const adSlot = name => site.adsEnabled && site.adsenseClient ? `<div class="ad" data-slot="${name}"><!-- ad:${name} --></div>` : `<!-- ad:${name} (disabled) -->`;
+
+// ---------- layout ----------
+const css = fs.readFileSync(path.join(SRC, 'assets/css/site.css'), 'utf8');
+const js = fs.readFileSync(path.join(SRC, 'assets/js/site.js'), 'utf8');
+const V = hash(css + js);
+const logo = `<svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--brand)"/><path d="M20 7l10 4v8c0 7-4.4 12-10 14-5.6-2-10-7-10-14v-8z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M15 20l3.6 3.6L25.5 16.5" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+function layout(p, body, extra) {
+  const canonical = site.url + p.path;
+  const title = p.seoTitle || `${p.title} | ${site.name}`;
+  const crumbs = p.path === '/' ? [] : [['Home', '/'], ...(p.parent ? [[byKey[p.parent].card || byKey[p.parent].title, url(p.parent)]] : []), [p.crumb || p.card || p.title, p.path]];
+  const ld = [];
+  ld.push({ '@context': 'https://schema.org', '@type': 'Organization', '@id': site.url + '/#org', name: site.name, url: site.url + '/', logo: site.url + '/assets/img/logo-512.png', email: site.email });
+  if (p.path === '/') ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url + '/', inLanguage: 'en-IN', publisher: { '@id': site.url + '/#org' } });
+  if (crumbs.length) ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, u], k) => ({ '@type': 'ListItem', position: k + 1, name: n, item: site.url + u })) });
+  if (['guide', 'brand'].includes(p.type)) ld.push({ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated || p.date, author: { '@type': 'Organization', name: 'PDIGURU Editorial', url: site.url + '/about/' }, publisher: { '@id': site.url + '/#org' }, mainEntityOfPage: canonical, image: site.url + '/assets/img/og.png', inLanguage: 'en-IN' });
+  if (p.type === 'tool') ld.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: p.card || p.title, url: canonical, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, description: p.description });
+  if (extra.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: extra.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.join(' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '') } })) });
+
+  const nav = site.nav.map(([l, k]) => `<a href="${url(k)}"${url(k) === p.path || (p.parent === k) ? ' aria-current="page"' : ''}>${l}</a>`).join('');
+  const analytics = site.cloudflareToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${site.cloudflareToken}"}'></script>` : '<!-- analytics: add cloudflareToken in src/site.json -->';
+  const adsHead = site.adsEnabled && site.adsenseClient ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsenseClient}" crossorigin="anonymous"></script>` : '';
+  const dateLine = ['guide', 'brand'].includes(p.type) ? `<p class="meta">By <a href="/about/">PDIGURU Editorial</a> · Updated <time datetime="${p.updated || p.date}">${fmtDate(p.updated || p.date)}</time>${p.read ? ` · ${p.read} min read` : ''}</p>` : '';
+  const related = (p.related || []).map(k => byKey[k]).filter(Boolean);
+  const sources = (p.sources || []).map(s => s.split(' | '));
+  const toc = p.type === 'guide' && extra.toc.length > 3 ? `<details class="toc"><summary>On this page</summary><ol>${extra.toc.map(([id, t]) => `<li><a href="#${id}">${inline(t)}</a></li>`).join('')}</ol></details>` : '';
+
+  return `<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(p.description)}">
+<link rel="canonical" href="${canonical}">
+${p.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
+<meta name="theme-color" content="${site.themeColor}">
+${site.googleVerification ? `<meta name="google-site-verification" content="${site.googleVerification}">` : ''}
+<meta property="og:type" content="${['guide', 'brand'].includes(p.type) ? 'article' : 'website'}">
+<meta property="og:site_name" content="${site.name}">
+<meta property="og:locale" content="${site.locale}">
+<meta property="og:title" content="${esc(p.title)}">
+<meta property="og:description" content="${esc(p.description)}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${site.url}/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/css/site.css?v=${V}">
+<script>try{if(sessionStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
+${adsHead}
+</head>
+<body class="t-${p.type}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/" aria-label="${site.name} home">${logo}<span>PDI<b>GURU</b></span></a>
+<nav class="nav" id="nav" aria-label="Main">${nav}</nav>
+<button class="icon theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button>
+<button class="icon menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div></header>
+<main id="main" class="wrap">
+${crumbs.length ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.map(([n, u], k) => k === crumbs.length - 1 ? `<li aria-current="page">${esc(n)}</li>` : `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ol></nav>` : ''}
+<article class="${p.type}">
+${p.hideH1 ? '' : `<header class="ph"><h1>${esc(p.h1 || p.title)}</h1>${p.lede ? `<p class="lede">${inline(p.lede)}</p>` : ''}${dateLine}</header>`}
+${toc}
+${body}
+${sources.length ? `<section class="sources"><h2 id="sources">Sources</h2><ul>${sources.map(([t, u]) => `<li><a href="${u}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join('')}</ul><p class="small">Checked ${fmtDate(p.updated || p.date)}. Rules and portals change; if something here looks out of date, <a href="/contact/">tell us</a>.</p></section>` : ''}
+</article>
+${related.length ? `<aside class="related"><h2>Read next</h2><div class="cards">${related.map(r => `<a class="card" href="${r.path}"><strong>${esc(r.card || r.title)}</strong><span>${esc(r.description)}</span></a>`).join('')}</div></aside>` : ''}
+${adSlot('footer')}
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="brand" href="/">${logo}<span>PDI<b>GURU</b></span></a><p>${esc(site.tagline)}. Free, independent and not linked to any carmaker or dealer.</p></div>
+<nav aria-label="Tools and guides"><strong>Tools</strong><a href="${url('checklist')}">PDI Checklist</a><a href="${url('date-check')}">Manufacturing Date Check</a><a href="${url('ev-pdi-checklist')}">EV PDI Checklist</a></nav>
+<nav aria-label="Guides"><strong>Guides</strong><a href="${url('what-is-pdi')}">What is PDI?</a><a href="${url('how-pdi-is-done')}">How PDI is done</a><a href="${url('used-car-checklist')}">Used car checklist</a><a href="${url('guides')}">All guides</a></nav>
+<nav aria-label="Site"><strong>PDIGURU</strong>${site.footer.map(([l, k]) => `<a href="${url(k)}">${l}</a>`).join('')}</nav>
+</div><p class="wrap copy">© ${TODAY.slice(0, 4)} PDIGURU. Information only, not legal or mechanical advice.</p></footer>
+<button class="totop" type="button" aria-label="Back to top" hidden>↑</button>
+<script src="/assets/js/site.js?v=${V}" defer></script>
+${analytics}
+</body>
+</html>
+`;
+}
+
+// ---------- write ----------
+const manifestFile = path.join(OUT, '.build-manifest.json');
+const prev = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : [];
+for (const f of prev) { const fp = path.join(OUT, f); if (fs.existsSync(fp)) fs.rmSync(fp); }
+const written = [];
+const write = (rel, content) => { const fp = path.join(OUT, rel); fs.mkdirSync(path.dirname(fp), { recursive: true }); fs.writeFileSync(fp, content); written.push(rel); };
+
+const htmlByPath = {};
+for (const p of pages) {
+  const md = markdown(p.body, p);
+  const html = layout(p, md.html, md);
+  htmlByPath[p.path] = html;
+  write(p.path === '/' ? 'index.html' : p.path.slice(1) + 'index.html', html);
+  // SEO limits
+  const t = p.seoTitle || `${p.title} | ${site.name}`;
+  if (t.length > 65) warnings.push(`${p.path}: title ${t.length} chars`);
+  if (p.description.length < 110 || p.description.length > 160) warnings.push(`${p.path}: description ${p.description.length} chars`);
+  if ((html.match(/<h1[\s>]/g) || []).length !== 1) errors.push(`${p.path}: needs exactly one h1`);
+}
+
+// 404
+const p404 = { key: '404', path: '/404/', title: 'Page not found', description: 'This page does not exist. Try the PDI checklist, the manufacturing date check or the guides from PDIGURU instead.', type: 'page', noindex: true };
+write('404.html', layout(p404, `<p>The page you were looking for has moved or never existed.</p>${shortcode('cta', 'checklist', p404)}${shortcode('cta', 'date-check', p404)}<p><a href="/blogs/">Browse all guides</a></p>`, { toc: [], faq: [] }));
+
+// assets
+const copyDir = (from, to) => { for (const f of fs.readdirSync(from)) { const s = path.join(from, f), d = path.join(to, f); if (fs.statSync(s).isDirectory()) copyDir(s, d); else write(path.relative(OUT, d), fs.readFileSync(s)); } };
+copyDir(path.join(SRC, 'assets'), path.join(OUT, 'assets'));
+for (const f of ['favicon.svg', 'favicon.ico']) if (fs.existsSync(path.join(SRC, 'assets/img', f))) write(f, fs.readFileSync(path.join(SRC, 'assets/img', f)));
+
+// sitemap & robots
+const indexable = pages.filter(p => !p.noindex);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p => `  <url><loc>${site.url}${p.path}</loc><lastmod>${p.updated || p.date}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /scripts/\n\nSitemap: ${site.url}/sitemap.xml\n`);
+write('manifest.webmanifest', JSON.stringify({ name: 'PDIGURU', short_name: 'PDIGURU', start_url: '/pdi-checklist-for-cars-in-india/', display: 'standalone', background_color: '#ffffff', theme_color: site.themeColor, icons: [{ src: '/assets/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/img/logo-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1));
+const offline = [url('checklist'), url('date-check'), url('ev-pdi-checklist'), `/assets/css/site.css?v=${V}`, `/assets/js/site.js?v=${V}`, '/favicon.svg'];
+write('sw.js', `const C='pdiguru-${V}';const PRE=${JSON.stringify(offline)};
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+e.respondWith(fetch(r).then(res=>{if(res.ok&&r.mode==='navigate'){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r).then(m=>m||caches.match(PRE[0]))))});
+`);
+
+// .htaccess (Hostinger / Apache / LiteSpeed)
+const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const exactRules = Object.entries(redirects.exact).filter(([k]) => !k.startsWith('_')).map(([from, to]) => `RewriteRule ^${from.endsWith('/') ? rx(from.slice(1, -1)) + '/?' : rx(from.slice(1))}$ ${url(to)} [R=301,L]`);
+const patRules = redirects.patterns.map(([from, to]) => `RewriteRule ${from.replace(/^\^\//, '^')} ${to.startsWith('/') ? to : url(to)} [R=301,L]`);
+write('.htaccess', `# Generated by scripts/build.mjs — edit src/data/redirects.json instead.
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Force HTTPS and the bare domain
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\\. [NC]
+RewriteRule ^(.*)$ https://pdiguru.in/$1 [R=301,L]
+
+# Hide source folders
+RewriteRule ^(src|scripts|node_modules)(/|$) - [R=404,L]
+RewriteRule ^(README\\.md|package\\.json|\\.build-manifest\\.json)$ - [R=404,L]
+
+# Old WordPress URLs
+${exactRules.join('\n')}
+${patRules.join('\n')}
+# Old WordPress query links (?p=123, ?s=search)
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id|s|cat|tag)= [NC]
+RewriteRule ^$ /blogs/? [R=301,L]
+RewriteRule ^(wp-admin|wp-login\\.php|xmlrpc\\.php|wp-json)(/|$) - [R=410,L]
+
+# Add trailing slash to folder URLs
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !(\\.[a-z0-9]+|/)$ [NC]
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}/index.html -f
+RewriteRule ^(.*)$ /$1/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+<FilesMatch "\\.(css|js|svg|png|jpg|webp|ico|woff2)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\\.(html|xml|txt|webmanifest)$|^sw\\.js$">
+Header set Cache-Control "public, max-age=300, must-revalidate"
+</FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json text/xml
+</IfModule>
+`);
+
+// ---------- checks ----------
+const known = new Set([...Object.keys(htmlByPath), '/404.html', '/sitemap.xml']);
+for (const [p, html] of Object.entries(htmlByPath)) {
+  for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
+    const h = m[1];
+    if (h.startsWith('/assets/') || /\.(svg|ico|webmanifest|png|xml)$/.test(h)) { if (!fs.existsSync(path.join(OUT, h))) errors.push(`${p}: missing file ${h}`); continue; }
+    if (!known.has(h)) errors.push(`${p}: dead link ${h}`);
+  }
+  for (const m of html.matchAll(/href="#([^"]+)"/g)) if (!html.includes(`id="${m[1]}"`)) errors.push(`${p}: missing anchor #${m[1]}`);
+}
+for (const [from] of Object.entries(redirects.exact)) if (!from.startsWith('_') && known.has(from)) errors.push(`redirect source ${from} is also a live page`);
+
+fs.writeFileSync(manifestFile, JSON.stringify(written.sort(), null, 1));
+console.log(`Built ${pages.length} pages, ${written.length} files.`);
+warnings.forEach(w => console.log('WARN ' + w));
+if (errors.length) { errors.forEach(e => console.error('ERROR ' + e)); process.exit(1); }
+console.log('OK: no errors.');
