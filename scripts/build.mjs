@@ -235,7 +235,7 @@ function layout(p, body, extra) {
   const nav = site.nav.map(([l, k]) => Array.isArray(k)
     ? `<div class="dd"><button type="button" class="dd-btn${k.some(([, kk]) => cur(kk)) ? ' is-cur' : ''}" aria-expanded="false">${l}<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-menu">${k.map(([ll, kk, sub]) => `<a href="${url(kk)}"${cur(kk) ? ' aria-current="page"' : ''}><strong>${ll}</strong>${sub ? `<span>${sub}</span>` : ''}</a>`).join('')}</div></div>`
     : `<a href="${url(k)}"${cur(k) ? ' aria-current="page"' : ''}>${l}</a>`).join('');
-  const analytics = site.cloudflareToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${site.cloudflareToken}"}'></script>` : '<!-- analytics: add cloudflareToken in src/site.json -->';
+  const analytics = site.cloudflareToken ? `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "${site.cloudflareToken}"}'></script><!-- End Cloudflare Web Analytics -->` : '<!-- analytics: add cloudflareToken in src/site.json -->';
   const adsHead = site.adsEnabled && site.adsenseClient ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsenseClient}" crossorigin="anonymous"></script>` : '';
   const dateLine = ['guide', 'brand'].includes(p.type) ? `<p class="meta">By <a href="/about/">PDIGURU Editorial</a> · Updated <time datetime="${p.updated || p.date}">${fmtDate(p.updated || p.date)}</time>${p.read ? ` · ${p.read} min read` : ''}</p>` : '';
   const related = (p.related || []).map(k => byKey[k]).filter(Boolean);
@@ -407,6 +407,7 @@ AddOutputFilterByType DEFLATE text/html text/css application/javascript image/sv
 `);
 
 // ---------- checks ----------
+if (site.cloudflareToken) for (const f of written.filter(f => f.endsWith('.html'))) { if (!fs.readFileSync(path.join(OUT, f), 'utf8').includes(`"token": "${site.cloudflareToken}"`)) errors.push(`${f}: missing Cloudflare Web Analytics`); }
 const known = new Set([...Object.keys(htmlByPath), '/404.html', '/sitemap.xml']);
 for (const [p, html] of Object.entries(htmlByPath)) {
   for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {

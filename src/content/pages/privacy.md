@@ -19,7 +19,7 @@ updated: 2026-12-17
 
 ## Analytics
 
-We use privacy-focused website analytics to count page views and see which pages are useful. It does not use cookies to track you across sites and does not build a profile of you.
+We use **Cloudflare Web Analytics** to count page views and see which pages are useful. It does not use cookies, does not track you across sites and does not build a profile of you. It never sees what you type into our tools.
 
 ## Offline support
 
