@@ -146,6 +146,7 @@ function shortcode(name, arg, page) {
         complaints: ['Found a problem?', 'How to refuse delivery, get it in writing and escalate.', 'dealer-complaints'],
         report: ['Make a PDI report (PDF)', 'Turn your ticks into a report with the car details and every problem, ready to send to the dealer.', 'pdi-report'],
         december: ['Buying a car in December?', 'Year-end discounts are mostly on older stock. How to check the build month and judge the deal.', 'december-old-stock'],
+        insurance: ['Insurance from the dealer or online?', 'What to check in the dealer\'s quote: IDV, add-ons, deductible and your no claim bonus.', 'new-car-insurance'],
         bike: ['Bike or scooter? Use the two-wheeler checklist', 'Chassis number, tyres, brakes, chain and battery checks for two-wheelers.', 'bike-checklist']
       }[arg];
       if (!c) { errors.push(`${page.file}: unknown cta ${arg}`); return ''; }
@@ -195,6 +196,13 @@ function shortcode(name, arg, page) {
       return `<div class="cards">${sel.map(p => `<a class="card" href="${p.path}">${meta(p)}<strong>${esc(p.card || p.title)}</strong><span>${esc(p.description)}</span></a>`).join('')}</div>`;
     }
     case 'diagram': { const [n, hi] = arg.split(/\s+/); return diagram(n, hi || '', page); }
+    case 'partner': {
+      const [slot, subid] = arg.split(/\s+/);
+      const c = (site.partners || {})[slot];
+      if (!c || !c.enabled || !c.url) return `<!-- partner:${slot} (disabled) -->`;
+      const href = c.url.replace('{subid}', encodeURIComponent(subid || c.subid || slot));
+      return `<aside class="partner"><p class="partner-tag">Partner link</p><a class="btn" href="${href}" rel="sponsored noopener" target="_blank">${esc(c.label)} on ${esc(c.name)} ↗</a><p class="small">You compare and buy on ${esc(c.name)}'s own site, which is licensed for insurance. PDIGURU may earn a fee if you use this link. It does not change the price you pay, and we do not see your details.</p></aside>`;
+    }
     case 'ad': return adSlot(arg || 'inline');
     default: errors.push(`${page.file}: unknown shortcode ${name}`); return '';
   }

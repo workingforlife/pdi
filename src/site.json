@@ -70,5 +70,14 @@
       "Disclaimer",
       "disclaimer"
     ]
-  ]
+  ],
+  "partners": {
+    "insurance": {
+      "enabled": false,
+      "name": "",
+      "url": "",
+      "subid": "pdi-ins-guide",
+      "label": "Compare new car insurance quotes"
+    }
+  }
 }

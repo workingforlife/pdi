@@ -278,3 +278,6 @@ table.codes td,table.codes th{text-align:center}
   .dd-btn{width:100%;justify-content:space-between;padding:12px 14px;font-size:16px;border-radius:12px}
   .dd-menu{position:static;box-shadow:none;border:0;padding:0 0 4px 8px;min-width:0;background:transparent}
 }
+.partner{border:1px dashed color-mix(in srgb,var(--brand) 45%,var(--line));border-radius:var(--radius);padding:14px 16px;margin:22px 0;background:var(--surface-2)}
+.partner-tag{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.partner .small{margin:10px 0 0}

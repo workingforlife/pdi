@@ -76,7 +76,7 @@ A car that has stood for months can still be perfectly good, but some parts age 
 
 ## Insurance
 
-Your insurer works out the insured declared value (IDV) from the car's age, using standard depreciation rates: 5% for a car up to six months old, 15% between six months and a year, and so on. For a brand-new car that difference is small in the first year. Make sure the policy shows the right registration and manufacturing details.
+Your insurer works out the insured declared value (IDV) from the car's age, using standard depreciation rates: 5% for a car up to six months old, 15% between six months and a year, and so on. For a brand-new car that difference is small in the first year. Make sure the policy shows the right registration and manufacturing details. Our guide to [new car insurance from the dealer or online](page:new-car-insurance) explains what else to check in the quote.
 
 ## Frequently asked questions
 

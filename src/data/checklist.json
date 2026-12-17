@@ -124,7 +124,8 @@
     {
      "id": "d6",
      "t": "Insurance policy shows the right name, address, nominee, IDV and add-ons",
-     "tip": "A spelling mistake today becomes a claim problem later."
+     "tip": "A spelling mistake today becomes a claim problem later.",
+     "link": "new-car-insurance"
     },
     {
      "id": "d7",

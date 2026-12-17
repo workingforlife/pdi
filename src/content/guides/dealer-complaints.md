@@ -82,7 +82,7 @@ Almost every car purchase falls under the District Commission.
 ## What to keep on record
 
 - booking form and receipt, and any written promises (delivery date, discount, accessories)
-- invoice, Form 21, insurance policy and delivery note
+- invoice, Form 21, insurance policy and delivery note (see [what to check in a new car insurance policy](page:new-car-insurance))
 - photos and videos from your PDI, with the odometer and VIN plate visible
 - every email and message with the dealer and carmaker, and complaint reference numbers
 - your PDI checklist with the problems marked (you can share it straight from the [PDI checklist](page:checklist))

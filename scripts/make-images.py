@@ -93,6 +93,7 @@ HEROES = {
  'bike-checklist': ('Bike and scooter PDI checklist', 'Tool', 'clipboard'),
  'ebike-checklist': ('EV bike and scooter PDI checklist', 'Tool', 'bolt'),
  'pdi-report': ('Free PDI report you can send to the dealer', 'Tool', 'clipboard'),
+ 'new-car-insurance': ('New car insurance: dealer or online?', 'Guide', 'chat'),
  'december-old-stock': ('Buying a car in December? How to avoid old stock', 'Guide', 'calendar'),
 }
 for k, (t, kick, gl) in HEROES.items(): hero(t, kick, gl, f'{HERO}/{k}.webp')
