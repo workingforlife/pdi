@@ -41,6 +41,8 @@ The VIN (vehicle identification number, also called the chassis number) has 17 c
 
 Use the number **on the car** for the date check, then make sure it matches the papers.
 
+[[diagram vin-car]]
+
 ## Which character shows the year and month
 
 Almost every car uses the 10th character for the year. The month is where brands differ.

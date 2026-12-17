@@ -23,6 +23,8 @@ Mahindra's line-up is mostly SUVs, many of them large, diesel, or four-wheel dri
 
 [[brand-vin mahindra]]
 
+[[diagram vin-car 3,2]]
+
 The 10th character is the year. The 12th character is the month, using letters A (January) to M (December):
 
 [[month-table]]

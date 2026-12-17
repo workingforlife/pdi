@@ -1,0 +1,30 @@
+<div id="report-tool">
+<script type="application/json" id="report-data">{{reportjson}}</script>
+<div class="decoder report-form">
+  <fieldset class="rp-kind"><legend>Which checklist?</legend>
+    <label class="chip"><input type="radio" name="kind" value="car" checked><span>Car</span></label>
+    <label class="chip"><input type="radio" name="kind" value="ev"><span>Electric car</span></label>
+    <label class="chip"><input type="radio" name="kind" value="bike"><span>Bike / scooter</span></label>
+  </fieldset>
+  <div class="rp-grid">
+    <label>Make and model<input data-f="model" placeholder="e.g. Tata Nexon"></label>
+    <label>Variant and colour<input data-f="variant" placeholder="e.g. Creative+ S, Grey"></label>
+    <label>VIN / chassis number<input data-f="vin" class="mono" autocapitalize="characters" spellcheck="false" maxlength="24"></label>
+    <label>Engine / motor number<input data-f="engine" class="mono" autocapitalize="characters" spellcheck="false" maxlength="24"></label>
+    <label>Manufacturing month<input data-f="mfg" placeholder="e.g. October 2026"></label>
+    <label>Odometer at inspection (km)<input data-f="odo" inputmode="numeric"></label>
+    <label>Dealer and city<input data-f="dealer"></label>
+    <label>Sales advisor<input data-f="advisor"></label>
+    <label>Inspection date<input data-f="date" type="date"></label>
+    <label>Inspected by<input data-f="by" placeholder="Your name (optional)"></label>
+  </div>
+  <label class="rp-notes">Notes and promises made by the dealer<textarea data-f="notes" class="note-box"></textarea></label>
+  <p class="privacy">🔒 Everything stays on this phone. The PDF is made in your browser; nothing is uploaded.</p>
+</div>
+<div class="result rp-summary" id="rp-summary" aria-live="polite"></div>
+<div class="btns rp-btns">
+  <button type="button" class="btn" id="rp-pdf">Download PDI report (PDF)</button>
+  <a class="btn ghost" id="rp-open" href="{{url:checklist}}">Open the checklist</a>
+  <button type="button" class="btn ghost" id="rp-clear">Clear details</button>
+</div>
+</div>

@@ -19,6 +19,8 @@ related:
 
 [[tool checklist]]
 
+[[cta report]]
+
 ## What is different about an EV delivery?
 
 An electric car has no engine oil, clutch or exhaust to check, so the mechanical part of the PDI is shorter. What you add are the checks on the parts that make an EV expensive: the high-voltage battery, the charging hardware and the software.

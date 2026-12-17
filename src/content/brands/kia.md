@@ -23,6 +23,8 @@ Kia cars in India are known for long feature lists, so testing features takes mo
 
 [[brand-vin kia]]
 
+[[diagram vin-car 2]]
+
 The 10th character is the model year. The 19th character is the month, using letters A (January) to M (December):
 
 [[month-table]]

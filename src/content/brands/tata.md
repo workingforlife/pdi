@@ -24,6 +24,8 @@ Tata sells petrol, diesel, CNG and electric cars, and the electric ones are sold
 
 [[brand-vin tata]]
 
+[[diagram vin-car 2]]
+
 The 10th character is the year. The 12th character is the month. Tata's month letters, as reported by published decoding guides, skip L and M:
 
 [[month-table tata]]

@@ -37,6 +37,8 @@ These checks take minutes and can save you a wasted trip.
 - Look for signs of tampering around the VIN plate or stamping: scratches, fresh paint, uneven characters.
 - The colour, fuel type and model on the RC must match the car.
 
+[[diagram vin-car]]
+
 ## 3. Signs of an accident repair
 
 Reports and dealers' "certified" labels do not always catch past accidents. Look for:

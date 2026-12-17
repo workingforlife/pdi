@@ -34,6 +34,8 @@ kit['pdiguru-stacked'] = svg(SW, 150, f'<g transform="translate({SW/2-48:.1f} 4)
 for k, v in kit.items():
     open(f'{BRAND}/{k}.svg', 'w').write(v); png(v, f'{BRAND}/{k}.png', scale=8)
 
+png(kit['pdiguru-horizontal'], f'{IMG}/logo-horizontal.png', scale=6)
+
 # ---- site logo (inline, themable with CSS variables) ----
 open(f'{IMG}/logo-inline.svg', 'w').write(f'<svg class="logo-svg" viewBox="0 0 {76+ww+4:.0f} 48" height="34" role="img" aria-label="PDIGURU">' + icon(car='var(--lg-car)', lens='var(--lg-lens)', g='var(--lg-green)', eye='var(--lg-eye)') + word(76, 40, 30, ink='var(--lg-car)', g='var(--lg-green)')[0] + '</svg>')
 
@@ -88,6 +90,9 @@ HEROES = {
  'hyundai': ('Hyundai PDI checklist', 'By brand', 'tag'),
  'mahindra': ('Mahindra PDI checklist', 'By brand', 'tag'),
  'kia': ('Kia PDI checklist', 'By brand', 'tag'),
+ 'bike-checklist': ('Bike and scooter PDI checklist', 'Tool', 'clipboard'),
+ 'pdi-report': ('Free PDI report you can send to the dealer', 'Tool', 'clipboard'),
+ 'december-old-stock': ('Buying a car in December? How to avoid old stock', 'Guide', 'calendar'),
 }
 for k, (t, kick, gl) in HEROES.items(): hero(t, kick, gl, f'{HERO}/{k}.webp')
 # default social image

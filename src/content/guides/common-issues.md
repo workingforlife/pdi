@@ -17,6 +17,8 @@ related:
 - how-pdi-is-done
 - date-check
 ---
+[[diagram damage-car]]
+
 ## 1. Scratches, swirl marks and small dents
 
 **What it means:** usually transport or yard damage. Minor, but you are paying for a new car.

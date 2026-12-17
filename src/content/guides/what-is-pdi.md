@@ -51,6 +51,8 @@ Most new cars are delivered without trouble. But the problems that do turn up ar
 - **Paperwork mistakes:** wrong name, address or details in the invoice, insurance or registration, which cause trouble later.
 - **Missing items:** a second key, tool kit, spare wheel, floor mats or accessories you paid for.
 
+[[diagram damage-car]]
+
 Once you drive away, the dealer can argue that a scratch happened on your watch. Before you sign, the car is still their responsibility.
 
 ## When should you do the PDI?

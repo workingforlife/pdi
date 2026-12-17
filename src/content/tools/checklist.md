@@ -15,6 +15,7 @@ related:
 - common-issues
 - date-check
 - dealer-complaints
+- pdi-report
 ---
 [[tool checklist]]
 
@@ -28,7 +29,11 @@ related:
 
 The checklist keeps your progress on your phone, so you can close the page and come back. Nothing is sent to us or anyone else.
 
+[[cta report]]
+
 [[cta date-check]]
+
+[[cta bike]]
 
 ## Extra checks for premium and luxury cars
 
@@ -45,7 +50,7 @@ Premium cars have more to test, not a different process. On top of the list abov
 
 ### Can I print this PDI checklist or download it as a PDF?
 
-Yes. Tap **Print or save as PDF**. On a phone, choose *Save as PDF* in the print screen. The printout shows a box next to every check, ticked if you marked it.
+Yes. Tap **Print or save as PDF**. On a phone, choose *Save as PDF* in the print screen. The printout shows a box next to every check, ticked if you marked it. You can also make a full [PDI report](page:pdi-report) with the car's details, or download a blank [printable PDI checklist PDF](page:pdi-report#download-a-blank-pdi-checklist-pdf).
 
 ### Does the dealer have to let me do a PDI?
 

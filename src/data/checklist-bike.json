@@ -1,0 +1,399 @@
+{
+ "updated": "2026-12-17",
+ "filters": [
+  {
+   "key": "type",
+   "label": "Type",
+   "options": [
+    [
+     "motorcycle",
+     "Motorcycle"
+    ],
+    [
+     "scooter",
+     "Scooter"
+    ]
+   ]
+  },
+  {
+   "key": "power",
+   "label": "Power",
+   "options": [
+    [
+     "petrol",
+     "Petrol"
+    ],
+    [
+     "electric",
+     "Electric"
+    ]
+   ]
+  },
+  {
+   "key": "extra",
+   "label": "Features",
+   "multi": true,
+   "options": [
+    [
+     "abs",
+     "ABS"
+    ],
+    [
+     "connected",
+     "Bluetooth / app"
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "docs",
+   "title": "Paperwork and identity",
+   "intro": "Match the bike to the papers before anything else.",
+   "items": [
+    {
+     "id": "d1",
+     "t": "Chassis number (VIN) on the frame matches the invoice, Form 21, Form 22 and insurance",
+     "tip": "On most motorcycles it is stamped on the steering neck: turn the handlebar fully to one side to see it. Many scooters have it on the frame under the seat or behind a footboard panel.",
+     "key": true
+    },
+    {
+     "id": "d2",
+     "t": "Engine number (motor number on an electric) matches the papers",
+     "tip": "It is stamped on the engine casing, usually low on the left or right side.",
+     "key": true
+    },
+    {
+     "id": "d3",
+     "t": "Manufacturing month is what you expected",
+     "tip": "Ask the dealer, or check the invoice and Form 22. An older bike should come with a reason and a better deal.",
+     "key": true,
+     "link": "date-check"
+    },
+    {
+     "id": "d4",
+     "t": "Model, variant and colour match your booking",
+     "tip": ""
+    },
+    {
+     "id": "d5",
+     "t": "Insurance shows your correct name, nominee and the add-ons you paid for",
+     "tip": ""
+    },
+    {
+     "id": "d6",
+     "t": "Two keys are handed over and both work",
+     "tip": "On keyless scooters, test both fobs."
+    },
+    {
+     "id": "d7",
+     "t": "Owner's manual, service book and warranty papers are given",
+     "tip": ""
+    }
+   ],
+   "diagram": "vin-bike"
+  },
+  {
+   "id": "body",
+   "title": "Body, paint and parts",
+   "intro": "Look along the tank, panels and mudguards in daylight.",
+   "items": [
+    {
+     "id": "b1",
+     "t": "No scratches, dents or chips on the tank, side panels, mudguards and headlamp cowl",
+     "tip": "",
+     "key": true
+    },
+    {
+     "id": "b2",
+     "t": "No cracked plastic panels or loose clips",
+     "tip": "Press gently around panel joints. Cracks often start at mounting points."
+    },
+    {
+     "id": "b3",
+     "t": "Mirrors, levers and footrests are undamaged and tight",
+     "tip": "Bent levers or scraped bar ends can mean the bike was dropped."
+    },
+    {
+     "id": "b4",
+     "t": "Seat has no tears, and the seat lock and storage open and close",
+     "tip": "",
+     "only": [
+      "scooter"
+     ]
+    },
+    {
+     "id": "b5",
+     "t": "Seat has no tears and is fitted firmly",
+     "tip": "",
+     "only": [
+      "motorcycle"
+     ]
+    },
+    {
+     "id": "b6",
+     "t": "Stickers and graphics are straight and not peeling",
+     "tip": ""
+    },
+    {
+     "id": "b7",
+     "t": "No rust on the exhaust, chain, bolts or frame",
+     "tip": "Light surface marks on a new exhaust can be normal; rust is not.",
+     "only": [
+      "petrol"
+     ]
+    },
+    {
+     "id": "b8",
+     "t": "Side stand and centre stand (if fitted) work and the stand cut-off switch works",
+     "tip": "The engine or motor should not run in gear with the side stand down.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "id": "wheels",
+   "title": "Tyres, wheels and brakes",
+   "intro": "",
+   "items": [
+    {
+     "id": "w1",
+     "t": "Tyre date codes are recent on both tyres",
+     "tip": "The last four digits after DOT are the week and year, for example 1426 is week 14 of 2026.",
+     "key": true,
+     "link": "date-check"
+    },
+    {
+     "id": "w2",
+     "t": "No cuts or bulges on the tyres, and tyre pressures match the label or manual",
+     "tip": ""
+    },
+    {
+     "id": "w3",
+     "t": "Wheels spin straight with no wobble and no scratches on the rims",
+     "tip": "Lift the bike on its stand and spin each wheel slowly."
+    },
+    {
+     "id": "w4",
+     "t": "Front and rear brakes feel firm, and brake discs are not scored",
+     "tip": "",
+     "key": true
+    },
+    {
+     "id": "w5",
+     "t": "ABS warning light comes on at start and goes off after moving",
+     "tip": "",
+     "only": [
+      "abs"
+     ]
+    },
+    {
+     "id": "w6",
+     "t": "Chain is lubricated and its slack looks right",
+     "tip": "The manual gives the slack. A dry or very loose chain means the dealer skipped preparation.",
+     "only": [
+      "motorcycle"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "engine",
+   "title": "Engine and fluids",
+   "only": [
+    "petrol"
+   ],
+   "intro": "",
+   "items": [
+    {
+     "id": "e1",
+     "t": "Engine oil level is between the marks",
+     "tip": "Check the dipstick or sight glass with the bike upright.",
+     "key": true
+    },
+    {
+     "id": "e2",
+     "t": "No oil or fuel leaks around the engine, carburettor or fuel injector area",
+     "tip": ""
+    },
+    {
+     "id": "e3",
+     "t": "Coolant level is correct (liquid-cooled bikes)",
+     "tip": ""
+    },
+    {
+     "id": "e4",
+     "t": "Starts easily with the button and the kick (if fitted), idles smoothly",
+     "tip": ""
+    },
+    {
+     "id": "e5",
+     "t": "No unusual noise, smoke or smell from the exhaust",
+     "tip": ""
+    }
+   ]
+  },
+  {
+   "id": "ev",
+   "title": "Electric scooter or bike",
+   "only": [
+    "electric"
+   ],
+   "intro": "",
+   "items": [
+    {
+     "id": "v1",
+     "t": "Battery charge level and range are shown and look sensible",
+     "tip": "",
+     "key": true
+    },
+    {
+     "id": "v2",
+     "t": "No battery, motor or charging warning on the display",
+     "tip": "",
+     "key": true
+    },
+    {
+     "id": "v3",
+     "t": "Charger is in the box, undamaged, and charging starts when you plug in",
+     "tip": "Test it at the dealer for a minute.",
+     "key": true
+    },
+    {
+     "id": "v4",
+     "t": "Ride modes, reverse mode (if any) and regenerative braking work",
+     "tip": ""
+    },
+    {
+     "id": "v5",
+     "t": "Battery warranty terms are in writing",
+     "tip": "Read the battery section of the warranty: years, kilometres and what capacity loss is covered."
+    },
+    {
+     "id": "v6",
+     "t": "Removable battery (if any) locks in and comes out correctly",
+     "tip": ""
+    }
+   ]
+  },
+  {
+   "id": "elec",
+   "title": "Lights and electricals",
+   "intro": "",
+   "items": [
+    {
+     "id": "l1",
+     "t": "Headlight works on low and high beam, and pass light works",
+     "tip": ""
+    },
+    {
+     "id": "l2",
+     "t": "Indicators front and rear, and the hazard light if fitted, work",
+     "tip": ""
+    },
+    {
+     "id": "l3",
+     "t": "Brake light comes on with both front and rear brakes",
+     "tip": "",
+     "key": true
+    },
+    {
+     "id": "l4",
+     "t": "Tail light, number plate light and horn work",
+     "tip": ""
+    },
+    {
+     "id": "l5",
+     "t": "Instrument cluster shows no warnings and the odometer reading is low",
+     "tip": "Note the reading. Ask about anything well above what a delivery ride would explain.",
+     "key": true
+    },
+    {
+     "id": "l6",
+     "t": "Bluetooth, navigation and the app pair with your phone",
+     "tip": "Ask the dealer to link the app to your number before you leave.",
+     "only": [
+      "connected"
+     ]
+    },
+    {
+     "id": "l7",
+     "t": "USB charger (if fitted) works",
+     "tip": ""
+    }
+   ]
+  },
+  {
+   "id": "ride",
+   "title": "Short ride",
+   "intro": "Ride slowly in the dealer's lane or yard.",
+   "items": [
+    {
+     "id": "r1",
+     "t": "Throttle returns by itself when released",
+     "tip": "",
+     "key": true
+    },
+    {
+     "id": "r2",
+     "t": "Clutch is smooth and every gear engages cleanly, neutral light works",
+     "tip": "",
+     "only": [
+      "motorcycle"
+     ]
+    },
+    {
+     "id": "r3",
+     "t": "Scooter pulls away smoothly without judder",
+     "tip": "",
+     "only": [
+      "scooter"
+     ]
+    },
+    {
+     "id": "r4",
+     "t": "Handlebar is straight when riding straight, no pull to one side",
+     "tip": ""
+    },
+    {
+     "id": "r5",
+     "t": "Brakes stop the bike in a straight line",
+     "tip": ""
+    },
+    {
+     "id": "r6",
+     "t": "No rattles or knocks over a bump",
+     "tip": ""
+    }
+   ]
+  },
+  {
+   "id": "handover",
+   "title": "Handover",
+   "intro": "Do not sign that the vehicle was received in good condition until this is done.",
+   "items": [
+    {
+     "id": "h1",
+     "t": "Accessories you paid for are fitted (guard, mats, cover, helmet)",
+     "tip": ""
+    },
+    {
+     "id": "h2",
+     "t": "Every problem is written on the delivery note before you sign",
+     "tip": "Get any promised fix and its date in writing.",
+     "key": true
+    },
+    {
+     "id": "h3",
+     "t": "Number plate (or temporary plate) is fitted correctly",
+     "tip": ""
+    },
+    {
+     "id": "h4",
+     "t": "You know the first free service date and kilometres",
+     "tip": ""
+    }
+   ]
+  }
+ ]
+}

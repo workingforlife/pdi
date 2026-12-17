@@ -4,12 +4,26 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { diagram as drawDiagram } from './diagrams.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src');
 const OUT = process.env.OUT ? path.resolve(process.env.OUT) : ROOT;
 const site = JSON.parse(fs.readFileSync(path.join(SRC, 'site.json'), 'utf8'));
 const checklist = JSON.parse(fs.readFileSync(path.join(SRC, 'data/checklist.json'), 'utf8'));
+const checklistBike = JSON.parse(fs.readFileSync(path.join(SRC, 'data/checklist-bike.json'), 'utf8'));
+// Checklist variants: dataset, storage key, forced tokens, filter keys shown
+const VARIANTS = {
+  car: { data: checklist, store: 'pdiguru-checklist', force: '', filters: null, title: 'Car PDI checklist' },
+  ev: { data: checklist, store: 'pdiguru-checklist-ev', force: 'ev at', filters: ['extra'], title: 'EV PDI checklist' },
+  bike: { data: checklistBike, store: 'pdiguru-checklist-bike', force: '', filters: null, title: 'Two-wheeler PDI checklist' }
+};
+const variantOf = page => VARIANTS[page.only || page.variant || 'car'];
+// Sections/items for a variant (EV drops petrol-only content)
+function variantSections(v) {
+  if (v !== VARIANTS.ev) return v.data.sections;
+  return checklist.sections.filter(s => !s.only || s.only.includes('ev')).map(s => ({ ...s, items: s.items.filter(it => !it.only || it.only.includes('ev') || it.only.some(x => ['sunroof', 'adas', 'at'].includes(x))) }));
+}
 const vin = JSON.parse(fs.readFileSync(path.join(SRC, 'data/vin.json'), 'utf8'));
 const redirects = JSON.parse(fs.readFileSync(path.join(SRC, 'data/redirects.json'), 'utf8'));
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -127,7 +141,10 @@ function shortcode(name, arg, page) {
         checklist: ['Open the interactive PDI checklist', 'Tick items off on your phone at the showroom. Works offline, nothing is uploaded.', 'checklist'],
         'date-check': ['Check the manufacturing date', 'Paste the VIN or chassis number to see the build month and year.', 'date-check'],
         ev: ['EV PDI checklist', 'Battery, charging and high-voltage checks for electric cars.', 'ev-pdi-checklist'],
-        complaints: ['Found a problem?', 'How to refuse delivery, get it in writing and escalate.', 'dealer-complaints']
+        complaints: ['Found a problem?', 'How to refuse delivery, get it in writing and escalate.', 'dealer-complaints'],
+        report: ['Make a PDI report (PDF)', 'Turn your ticks into a report with the car details and every problem, ready to send to the dealer.', 'pdi-report'],
+        december: ['Buying a car in December?', 'Year-end discounts are mostly on older stock. How to check the build month and judge the deal.', 'december-old-stock'],
+        bike: ['Bike or scooter? Use the two-wheeler checklist', 'Chassis number, tyres, brakes, chain and battery checks for two-wheelers.', 'bike-checklist']
       }[arg];
       if (!c) { errors.push(`${page.file}: unknown cta ${arg}`); return ''; }
       return `<a class="cta" href="${url(c[2])}"><strong>${c[0]}</strong><span>${c[1]}</span></a>`;
@@ -155,28 +172,27 @@ function shortcode(name, arg, page) {
       const f = path.join(SRC, 'tools', arg + '.html');
       if (!fs.existsSync(f)) { errors.push(`missing tool ${arg}`); return ''; }
       let h = fs.readFileSync(f, 'utf8');
-      if (page.only === 'ev') h = h.replace('data-store="pdiguru-checklist"', 'data-store="pdiguru-checklist-ev" data-fuel="ev"');
-      return h.replace(/\{\{checklist\}\}/g, renderChecklist(page.only)).replace(/\{\{filters\}\}/g, renderFilters(page.only)).replace(/\{\{vinjson\}\}/g, JSON.stringify(vin).replace(/</g, '\\u003c'));
+      const v = variantOf(page);
+      h = h.replace('{{kind}}', page.only || page.variant || 'car').replace('data-store="pdiguru-checklist"', `data-store="${v.store}" data-force="${v.force}"`);
+      return h.replace(/\{\{checklist\}\}/g, renderChecklist(v)).replace(/\{\{filters\}\}/g, renderFilters(v)).replace(/\{\{reportjson\}\}/g, JSON.stringify(Object.fromEntries(Object.entries(VARIANTS).map(([k, x]) => [k, { store: x.store, force: x.force, title: x.title, filters: x.data.filters, sections: variantSections(x).map(sc => ({ id: sc.id, title: sc.title, only: sc.only, items: sc.items.map(it => ({ id: it.id, t: it.t, only: it.only })) })) }]))).replace(/</g, '\\u003c')).replace(/\{\{vinjson\}\}/g, JSON.stringify(vin).replace(/</g, '\\u003c')).replace(/\{\{url:([\w-]+)\}\}/g, (_, k) => url(k));
     }
     case 'list': {
       const sel = pages.filter(p => p.type === arg && !p.unlisted).sort((a, b) => (+a.order || 99) - (+b.order || 99));
       return `<div class="cards">${sel.map(p => `<a class="card" href="${p.path}"><strong>${esc(p.card || p.title)}</strong><span>${esc(p.description)}</span></a>`).join('')}</div>`;
     }
+    case 'diagram': { const [n, hi] = arg.split(/\s+/); return diagram(n, hi || '', page); }
     case 'ad': return adSlot(arg || 'inline');
     default: errors.push(`${page.file}: unknown shortcode ${name}`); return '';
   }
 }
 
-function renderFilters(only) {
-  const fl = only === 'ev' ? checklist.filters.filter(f => f.key === 'extra') : checklist.filters;
-  return `<div class="filters" role="group" aria-label="Show checks for my car">${fl.map(f => `<fieldset><legend>${f.label}</legend>${f.options.map(([v, l]) => `<label class="chip"><input type="${f.multi ? 'checkbox' : 'radio'}" name="${f.key}" value="${v}"${!f.multi && v === f.options[0][0] ? ' checked' : ''}><span>${l}</span></label>`).join('')}</fieldset>`).join('')}</div>`;
+function diagram(n, hi, page) { const h = drawDiagram(n, hi); if (!h) errors.push(`${page ? page.file : 'checklist'}: unknown diagram ${n}`); return h || ''; }
+function renderFilters(v) {
+  const fl = v.filters ? v.data.filters.filter(f => v.filters.includes(f.key)) : v.data.filters;
+  return `<div class="filters" role="group" aria-label="Show checks for my vehicle">${fl.map(f => `<fieldset><legend>${f.label}</legend>${f.options.map(([val, l]) => `<label class="chip"><input type="${f.multi ? 'checkbox' : 'radio'}" name="${f.key}" value="${val}"${!f.multi && val === f.options[0][0] ? ' checked' : ''}><span>${l}</span></label>`).join('')}</fieldset>`).join('')}</div>`;
 }
-function renderChecklist(only) {
-  const secs = only === 'ev' ? checklist.sections.filter(s => !s.only || s.only.includes('ev')) : checklist.sections;
-  return secs.map(s => {
-    const items = s.items.filter(it => only !== 'ev' || !it.only || it.only.includes('ev') || it.only.some(x => ['sunroof', 'adas', 'at'].includes(x)));
-    return `<section class="cl-sec" id="sec-${s.id}"${s.only ? ` data-only="${s.only.join(' ')}"` : ''}><h2>${esc(s.title)} <span class="count" aria-live="polite"></span></h2>${s.intro ? `<p class="intro">${esc(s.intro)}</p>` : ''}<ol class="cl">${items.map(it => `<li class="item${it.key ? ' key' : ''}" data-id="${it.id}"${it.only ? ` data-only="${it.only.join(' ')}"` : ''}><div class="it-text"><span class="t">${esc(it.t)}${it.key ? ' <span class="badge">Must check</span>' : ''}</span>${it.tip ? `<span class="tip">${esc(it.tip)}${it.link ? ` <a href="${url(it.link)}">How to check</a>` : ''}</span>` : (it.link ? `<span class="tip"><a href="${url(it.link)}">How to check</a></span>` : '')}</div><div class="it-btns" hidden><button type="button" class="ok" aria-pressed="false" aria-label="OK: ${esc(it.t)}">OK</button><button type="button" class="bad" aria-pressed="false" aria-label="Problem: ${esc(it.t)}">Issue</button></div></li>`).join('')}</ol></section>`;
-  }).join('\n');
+function renderChecklist(v) {
+  return variantSections(v).map(s => `<section class="cl-sec" id="sec-${s.id}"${s.only ? ` data-only="${s.only.join(' ')}"` : ''}><h2>${esc(s.title)} <span class="count" aria-live="polite"></span></h2>${s.intro ? `<p class="intro">${esc(s.intro)}</p>` : ''}${s.diagram ? diagram(s.diagram, '') : ''}<ol class="cl">${s.items.map(it => `<li class="item${it.key ? ' key' : ''}" data-id="${it.id}"${it.only ? ` data-only="${it.only.join(' ')}"` : ''}><div class="it-text"><span class="t">${esc(it.t)}${it.key ? ' <span class="badge">Must check</span>' : ''}</span>${it.tip ? `<span class="tip">${esc(it.tip)}${it.link ? ` <a href="${url(it.link)}">How to check</a>` : ''}</span>` : (it.link ? `<span class="tip"><a href="${url(it.link)}">How to check</a></span>` : '')}</div><div class="it-btns" hidden><button type="button" class="ok" aria-pressed="false" aria-label="OK: ${esc(it.t)}">OK</button><button type="button" class="bad" aria-pressed="false" aria-label="Problem: ${esc(it.t)}">Issue</button></div></li>`).join('')}</ol></section>`).join('\n');
 }
 const adSlot = name => site.adsEnabled && site.adsenseClient ? `<div class="ad" data-slot="${name}"><!-- ad:${name} --></div>` : `<!-- ad:${name} (disabled) -->`;
 
@@ -261,7 +277,7 @@ ${adSlot('footer')}
 </main>
 <footer class="foot"><div class="wrap">
 <div><a class="logo" href="/" aria-label="${site.name} home">${logo}</a><p>${esc(site.tagline)}. Free, independent and not linked to any carmaker or dealer.</p></div>
-<nav aria-label="Tools and guides"><strong>Tools</strong><a href="${url('checklist')}">PDI Checklist</a><a href="${url('date-check')}">Manufacturing Date Check</a><a href="${url('ev-pdi-checklist')}">EV PDI Checklist</a></nav>
+<nav aria-label="Tools and guides"><strong>Tools</strong><a href="${url('checklist')}">PDI Checklist</a><a href="${url('date-check')}">Manufacturing Date Check</a><a href="${url('ev-pdi-checklist')}">EV PDI Checklist</a><a href="${url('bike-checklist')}">Bike PDI Checklist</a><a href="${url('pdi-report')}">PDI Report</a></nav>
 <nav aria-label="Guides"><strong>Guides</strong><a href="${url('what-is-pdi')}">What is PDI?</a><a href="${url('how-pdi-is-done')}">How PDI is done</a><a href="${url('used-car-checklist')}">Used car checklist</a><a href="${url('guides')}">All guides</a></nav>
 <nav aria-label="Site"><strong>PDIGURU</strong>${site.footer.map(([l, k]) => `<a href="${url(k)}">${l}</a>`).join('')}</nav>
 </div><p class="wrap copy">© ${TODAY.slice(0, 4)} PDIGURU. Information only, not legal or mechanical advice.</p></footer>
@@ -300,6 +316,7 @@ write('404.html', layout(p404, `<p>The page you were looking for has moved or ne
 // assets
 const copyDir = (from, to) => { for (const f of fs.readdirSync(from)) { const s = path.join(from, f), d = path.join(to, f); if (fs.statSync(s).isDirectory()) copyDir(s, d); else write(path.relative(OUT, d), fs.readFileSync(s)); } };
 copyDir(path.join(SRC, 'assets'), path.join(OUT, 'assets'));
+if (fs.existsSync(path.join(SRC, 'downloads'))) copyDir(path.join(SRC, 'downloads'), path.join(OUT, 'downloads'));
 for (const f of ['favicon.svg', 'favicon.ico']) if (fs.existsSync(path.join(SRC, 'assets/img', f))) write(f, fs.readFileSync(path.join(SRC, 'assets/img', f)));
 
 // sitemap & robots
@@ -307,7 +324,7 @@ const indexable = pages.filter(p => !p.noindex);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p => `  <url><loc>${site.url}${p.path}</loc><lastmod>${p.updated || p.date}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /scripts/\n\nSitemap: ${site.url}/sitemap.xml\n`);
 write('manifest.webmanifest', JSON.stringify({ name: 'PDIGURU', short_name: 'PDIGURU', start_url: '/pdi-checklist-for-cars-in-india/', display: 'standalone', background_color: '#ffffff', theme_color: site.themeColor, icons: [{ src: '/assets/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/img/logo-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1));
-const offline = [url('checklist'), url('date-check'), url('ev-pdi-checklist'), `/assets/css/site.css?v=${V}`, `/assets/js/site.js?v=${V}`, '/favicon.svg'];
+const offline = [url('checklist'), url('date-check'), url('ev-pdi-checklist'), url('bike-checklist'), url('pdi-report'), `/assets/css/site.css?v=${V}`, `/assets/js/site.js?v=${V}`, '/favicon.svg'];
 write('sw.js', `const C='pdiguru-${V}';const PRE=${JSON.stringify(offline)};
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -371,7 +388,7 @@ const known = new Set([...Object.keys(htmlByPath), '/404.html', '/sitemap.xml'])
 for (const [p, html] of Object.entries(htmlByPath)) {
   for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
     const h = m[1];
-    if (h.startsWith('/assets/') || /\.(svg|ico|webmanifest|png|xml)$/.test(h)) { if (!fs.existsSync(path.join(OUT, h))) errors.push(`${p}: missing file ${h}`); continue; }
+    if (h.startsWith('/assets/') || h.startsWith('/downloads/') || /\.(svg|ico|webmanifest|png|xml|pdf)$/.test(h)) { if (!fs.existsSync(path.join(OUT, h))) errors.push(`${p}: missing file ${h}`); continue; }
     if (!known.has(h)) errors.push(`${p}: dead link ${h}`);
   }
   for (const m of html.matchAll(/href="#([^"]+)"/g)) if (!html.includes(`id="${m[1]}"`)) errors.push(`${p}: missing anchor #${m[1]}`);

@@ -24,6 +24,8 @@ On a Hyundai, the most common surprise is that the papers show a 17-character VI
 
 [[brand-vin hyundai]]
 
+[[diagram vin-car 4]]
+
 The 10th character is the year. The 19th character is the month, using letters A (January) to M (December):
 
 [[month-table]]

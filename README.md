@@ -41,3 +41,11 @@ Shortcodes on their own line: `[[cta checklist]]`, `[[cta date-check]]`, `[[cta 
 ## Images and logo
 
 `python3 scripts/make-images.py` (needs `pip install cairosvg pillow`) redraws the logo set in `src/brand/`, the favicons, the social image and the 1200×630 hero image for each page listed in `HEROES`. Add a new guide's key, title, label and icon to `HEROES`, run it, then run the build: a guide or brand page shows `src/assets/hero/<key>.webp` under its title and uses it as the share image automatically.
+
+## Printable PDFs and diagrams
+
+`python3 scripts/make-pdfs.py` (needs `pip install reportlab`) rebuilds the blank printable checklists in `src/downloads/` from `src/data/checklist.json` and `checklist-bike.json`. Run it whenever checklist items change; the build copies them to `/downloads/`.
+
+Diagrams live in `scripts/diagrams.mjs` (`vin-car`, `damage-car`, `vin-bike`). Use `[[diagram vin-car]]` in Markdown, or `[[diagram vin-car 2,3]]` to highlight some numbers. A checklist section can show one with `"diagram": "damage-car"` in its JSON.
+
+The PDI report page (`/pdi-report/`) reads the ticks saved by the car, EV or bike checklist on the same phone and makes the PDF in the browser with jsPDF (`src/assets/js/vendor/`, loaded only when the button is pressed).

@@ -24,6 +24,8 @@ Maruti Suzuki sells through two showroom networks, Arena and Nexa, but the PDI i
 
 [[brand-vin maruti]]
 
+[[diagram vin-car 3]]
+
 Most Maruti Suzuki cars show the year in the 10th character and the month in the 11th, using letters A (January) to M (December).
 
 [[month-table]]

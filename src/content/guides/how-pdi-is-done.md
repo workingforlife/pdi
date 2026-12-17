@@ -37,11 +37,15 @@ Do this first, before you look at paint. If the identity is wrong, nothing else 
 3. Find the engine number (motor number on an EV) and compare it too.
 4. Confirm model, variant, colour and fuel type match your booking.
 
+[[diagram vin-car]]
+
 [[cta date-check]]
 
 ## Step 2: Walk around the body
 
 Walk around the car slowly, then again from a crouch. Look along each panel at an angle, so reflections show up dents and waves.
+
+[[diagram damage-car]]
 
 - Scratches, dents and chips, including the **roof** (hold your phone up and photograph it) and the **bottom of the bumpers**.
 - **Panel gaps:** bonnet, doors and boot should have even gaps on both sides.
